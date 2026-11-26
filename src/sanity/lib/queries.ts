@@ -163,8 +163,59 @@ export const NEIGHBOURHOOD_BY_SLUG_QUERY = defineQuery(`
     "body": select(
       $locale == "en" && defined(bodyEn) => bodyEn,
       bodyEs
-    )
+    ),
+    // Drives the discreet "Créditos de imágenes" link at the foot of the page:
+    // counted here rather than fetched separately, and only rendered when there
+    // is actually a credits section to jump to.
+    "imageCreditCount": count(*[_type == "imageCredit" && references(^._id)])
   }
+`)
+
+/**
+ * Attribution records for the photographs in the Barrios section — the whole
+ * public credits page in one query, grouped client-side by barrio.
+ *
+ * The projection is an allow-list on purpose: `title` (an internal label),
+ * `verification` and `notes` are deliberately absent, so the internal columns
+ * of the Studio record cannot leak into the page payload. Ordering is by that
+ * internal name, which gives editors a predictable sequence they control
+ * without publishing it.
+ */
+export const NEIGHBOURHOOD_IMAGE_CREDITS_QUERY = defineQuery(`
+  *[_type == "imageCredit"] | order(title asc) {
+    _id,
+    image,
+    onOverview,
+    originalTitle,
+    creator,
+    sourceUrl,
+    extraAttribution,
+    licence,
+    licenceUrl,
+    attributionRequirements,
+    modified,
+    aiAssisted,
+    "modificationNote": coalesce(
+      modificationNote[language == $locale][0].value,
+      modificationNote[language == "es"][0].value
+    ),
+    previousNotices,
+    adaptedLicence,
+    adaptedLicenceUrl,
+    "neighbourhoods": neighbourhoods[]->{
+      _id,
+      name,
+      "slug": slug.current,
+      order
+    }
+  }
+`)
+
+// Whether the Barrios overview page carries any credited photograph — gates the
+// link it shows, so the link and the "#overview" section it targets appear and
+// disappear together.
+export const OVERVIEW_IMAGE_CREDITS_COUNT_QUERY = defineQuery(`
+  count(*[_type == "imageCredit" && onOverview == true])
 `)
 
 // Published client testimonials, newest first. The quote is an

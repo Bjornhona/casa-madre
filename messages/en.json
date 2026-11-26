@@ -335,7 +335,8 @@
       "ctaHeadline": "Can you picture yourself living here?",
       "ctaBody": "Tell us how you want to live the neighbourhood and we'll guide your search.",
       "ctaPrimary": "Let's talk about this neighbourhood",
-      "ctaWhatsapp": "Contact on WhatsApp"
+      "ctaWhatsapp": "Contact on WhatsApp",
+      "creditsLink": "Image credits"
     },
     "items": [
       {
@@ -526,6 +527,11 @@
       "kicker": "Contact",
       "title": "Let's talk",
       "intro": "Tell us how you want to live Barcelona, and we'll be with you from the very first moment."
+    },
+    "imageCredits": {
+      "kicker": "Image Credits",
+      "title": "Image Credits",
+      "intro": "The imagery featured in our Barcelona neighbourhoods section comes from various sources, reflecting the character, architecture and identity of each neighbourhood."
     }
   },
   "notFound": {
@@ -566,7 +572,8 @@
     "legal": {
       "notice": "Legal notice",
       "privacy": "Privacy policy",
-      "cookies": "Cookie policy"
+      "cookies": "Cookie policy",
+      "imageCredits": "Image Credits"
     },
     "rights": "All rights reserved.",
     "credit": "Designed and developed by <link>Åsa Eriksson</link>",
@@ -575,6 +582,28 @@
       "aicat": "AICAT {number}",
       "anpiff": "ANPIFF · Member no. {number}"
     }
+  },
+  "imageCredits": {
+    "introSecond": "The original creators, sources and applicable licences are acknowledged below, together with details of any digital adaptations, where relevant.",
+    "empty": "We are still compiling this information. If you are the author of any image published here and your credit is missing, write to us and we will put it right straight away.",
+    "overviewHeading": "Neighbourhoods overview page",
+    "overviewNote": "The photographs on the main Neighbourhoods page are the same ones used on the individual neighbourhood pages. Their credits appear in the relevant section below:",
+    "overviewSeeIn": "See credit under {barrio}",
+    "creator": "Credit",
+    "source": "Source",
+    "sourceLink": "View original",
+    "licence": "Licence",
+    "attribution": "Attribution",
+    "modifications": "Modifications",
+    "adaptedLicence": "Licence of the adapted image",
+    "modifiedFallback": "Image digitally adapted from the original.",
+    "modifiedAiFallback": "Image digitally adapted with the assistance of artificial intelligence.",
+    "licences": {
+      "publicDomain": "Public domain",
+      "custom": "Author's own licence",
+      "unknown": "Licence pending verification"
+    },
+    "backHome": "Back to home"
   },
   "legal": {
     "lastUpdated": "Last updated",
@@ -603,7 +632,7 @@
       "useTitle": "Terms of use",
       "useBody": "Accessing and using this website confers the status of user and implies acceptance of these terms. Users agree to make appropriate use of the content and not to use it for unlawful activities.",
       "ipTitle": "Intellectual and industrial property",
-      "ipBody": "All website content (texts, images, design, logos and code) belongs to Casa Madre or to third parties who have authorised its use, and is protected by intellectual and industrial property law. Reproduction without express authorisation is prohibited.",
+      "ipBody": "All website content (texts, images, design, logos and code) belongs to Casa Madre or to third parties who have authorised its use, and is protected by intellectual and industrial property law. Reproduction without express authorisation is prohibited. Some photographs in the neighbourhoods section belong to third parties and are used under their respective licences; their authorship and licence terms are set out on the Image Credits page.",
       "liabilityTitle": "Liability",
       "liabilityBody": "Casa Madre is not liable for damages arising from improper use of the site or from information published by third parties. Property information is indicative and does not constitute a binding offer.",
       "lawTitle": "Applicable law",

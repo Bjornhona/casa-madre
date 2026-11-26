@@ -1017,6 +1017,362 @@
     }
   },
   {
+    "name": "imageCredit",
+    "type": "document",
+    "attributes": {
+      "_id": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "string"
+        }
+      },
+      "_type": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "string",
+          "value": "imageCredit"
+        }
+      },
+      "_createdAt": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "string"
+        }
+      },
+      "_updatedAt": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "string"
+        }
+      },
+      "_rev": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "string"
+        }
+      },
+      "title": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "string"
+        },
+        "optional": false
+      },
+      "image": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "object",
+          "attributes": {
+            "asset": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "inline",
+                "name": "sanity.imageAsset.reference"
+              },
+              "optional": true
+            },
+            "media": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "unknown"
+              },
+              "optional": true
+            },
+            "hotspot": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "inline",
+                "name": "sanity.imageHotspot"
+              },
+              "optional": true
+            },
+            "crop": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "inline",
+                "name": "sanity.imageCrop"
+              },
+              "optional": true
+            },
+            "_type": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "string",
+                "value": "image"
+              }
+            }
+          }
+        },
+        "optional": true
+      },
+      "neighbourhoods": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "array",
+          "of": {
+            "type": "object",
+            "attributes": {
+              "_key": {
+                "type": "objectAttribute",
+                "value": {
+                  "type": "string"
+                }
+              }
+            },
+            "rest": {
+              "type": "inline",
+              "name": "neighbourhood.reference"
+            }
+          }
+        },
+        "optional": true
+      },
+      "onOverview": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "boolean"
+        },
+        "optional": true
+      },
+      "originalTitle": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "string"
+        },
+        "optional": true
+      },
+      "creator": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "string"
+        },
+        "optional": true
+      },
+      "sourceUrl": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "string"
+        },
+        "optional": true
+      },
+      "extraAttribution": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "string"
+        },
+        "optional": true
+      },
+      "licence": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "union",
+          "of": [
+            {
+              "type": "string",
+              "value": "cc-by-2.0"
+            },
+            {
+              "type": "string",
+              "value": "cc-by-2.5"
+            },
+            {
+              "type": "string",
+              "value": "cc-by-3.0"
+            },
+            {
+              "type": "string",
+              "value": "cc-by-4.0"
+            },
+            {
+              "type": "string",
+              "value": "cc-by-sa-2.0"
+            },
+            {
+              "type": "string",
+              "value": "cc-by-sa-2.5"
+            },
+            {
+              "type": "string",
+              "value": "cc-by-sa-3.0"
+            },
+            {
+              "type": "string",
+              "value": "cc-by-sa-4.0"
+            },
+            {
+              "type": "string",
+              "value": "cc0-1.0"
+            },
+            {
+              "type": "string",
+              "value": "public-domain"
+            },
+            {
+              "type": "string",
+              "value": "unsplash"
+            },
+            {
+              "type": "string",
+              "value": "pexels"
+            },
+            {
+              "type": "string",
+              "value": "custom"
+            },
+            {
+              "type": "string",
+              "value": "unknown"
+            }
+          ]
+        },
+        "optional": true
+      },
+      "licenceUrl": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "string"
+        },
+        "optional": true
+      },
+      "attributionRequirements": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "string"
+        },
+        "optional": true
+      },
+      "modified": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "boolean"
+        },
+        "optional": true
+      },
+      "aiAssisted": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "boolean"
+        },
+        "optional": true
+      },
+      "modificationNote": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "inline",
+          "name": "internationalizedArrayText"
+        },
+        "optional": true
+      },
+      "previousNotices": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "string"
+        },
+        "optional": true
+      },
+      "adaptedLicence": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "union",
+          "of": [
+            {
+              "type": "string",
+              "value": "cc-by-2.0"
+            },
+            {
+              "type": "string",
+              "value": "cc-by-2.5"
+            },
+            {
+              "type": "string",
+              "value": "cc-by-3.0"
+            },
+            {
+              "type": "string",
+              "value": "cc-by-4.0"
+            },
+            {
+              "type": "string",
+              "value": "cc-by-sa-2.0"
+            },
+            {
+              "type": "string",
+              "value": "cc-by-sa-2.5"
+            },
+            {
+              "type": "string",
+              "value": "cc-by-sa-3.0"
+            },
+            {
+              "type": "string",
+              "value": "cc-by-sa-4.0"
+            },
+            {
+              "type": "string",
+              "value": "cc0-1.0"
+            },
+            {
+              "type": "string",
+              "value": "public-domain"
+            },
+            {
+              "type": "string",
+              "value": "unsplash"
+            },
+            {
+              "type": "string",
+              "value": "pexels"
+            },
+            {
+              "type": "string",
+              "value": "custom"
+            },
+            {
+              "type": "string",
+              "value": "unknown"
+            }
+          ]
+        },
+        "optional": true
+      },
+      "adaptedLicenceUrl": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "string"
+        },
+        "optional": true
+      },
+      "verification": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "union",
+          "of": [
+            {
+              "type": "string",
+              "value": "pending"
+            },
+            {
+              "type": "string",
+              "value": "verified"
+            },
+            {
+              "type": "string",
+              "value": "notPermitted"
+            }
+          ]
+        },
+        "optional": true
+      },
+      "notes": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "string"
+        },
+        "optional": true
+      }
+    }
+  },
+  {
     "type": "type",
     "name": "agent.reference",
     "value": {

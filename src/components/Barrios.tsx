@@ -30,9 +30,16 @@ const GENERIC_FALLBACK =
 export function Barrios({
   neighbourhoods,
   variant = "page",
+  creditsHref,
 }: {
   neighbourhoods: NEIGHBOURHOODS_QUERY_RESULT;
   variant?: "home" | "page";
+  /**
+   * Target for the discreet image-attribution link under the grid. Passed only
+   * when a credited photograph actually appears on this page, so the link and
+   * the section it points at come and go together. Omitted on the home page.
+   */
+  creditsHref?: string;
 }) {
   const t = useTranslations("barrios");
   const locale = useLocale();
@@ -106,6 +113,18 @@ export function Barrios({
       {isHome && (
         <div className="mt-12">
           <CTALink href={`/${locale}/neighbourhoods`}>{t("viewAll")}</CTALink>
+        </div>
+      )}
+
+      {!isHome && creditsHref && (
+        <div className="mt-12">
+          <a
+            href={creditsHref}
+            className="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.16em] text-clay transition-colors duration-300 hover:text-brown focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brown focus-visible:ring-offset-2 focus-visible:ring-offset-ivory"
+          >
+            {t("detail.creditsLink")}
+            <span aria-hidden>→</span>
+          </a>
         </div>
       )}
     </Section>

@@ -10,6 +10,7 @@ const LEGAL_LINKS = [
   { href: "/legal", key: "notice" },
   { href: "/privacy", key: "privacy" },
   { href: "/cookies", key: "cookies" },
+  { href: "/image-credits", key: "imageCredits" },
 ] as const;
 
 /**

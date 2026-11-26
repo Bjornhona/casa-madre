@@ -6,7 +6,10 @@ import { PageHero } from "@/components/ui/PageHero";
 import { Barrios } from "@/components/Barrios";
 import { pageMetadata } from "@/lib/page-metadata";
 import { sanityFetch } from "@/sanity/lib/live";
-import { NEIGHBOURHOODS_QUERY } from "@/sanity/lib/queries";
+import {
+  NEIGHBOURHOODS_QUERY,
+  OVERVIEW_IMAGE_CREDITS_COUNT_QUERY,
+} from "@/sanity/lib/queries";
 
 export async function generateMetadata({
   params,
@@ -25,17 +28,23 @@ export default async function BarriosPage({
   const { locale } = await params;
   setRequestLocale(locale);
 
-  const { data: neighbourhoods } = await sanityFetch({
-    query: NEIGHBOURHOODS_QUERY,
-    params: { locale },
-  });
+  const [{ data: neighbourhoods }, { data: overviewCredits }] = await Promise.all([
+    sanityFetch({ query: NEIGHBOURHOODS_QUERY, params: { locale } }),
+    sanityFetch({ query: OVERVIEW_IMAGE_CREDITS_COUNT_QUERY }),
+  ]);
 
   return (
     <>
       <SiteNav />
       <main>
         <PageHero pageKey="barrios" />
-        <Barrios neighbourhoods={neighbourhoods} variant="page" />
+        <Barrios
+          neighbourhoods={neighbourhoods}
+          variant="page"
+          creditsHref={
+            overviewCredits > 0 ? `/${locale}/image-credits#overview` : undefined
+          }
+        />
       </main>
       <Footer />
     </>

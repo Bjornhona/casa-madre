@@ -335,7 +335,8 @@
       "ctaHeadline": "¿Te imaginas viviendo aquí?",
       "ctaBody": "Cuéntanos cómo quieres vivir el barrio y te acompañamos en la búsqueda.",
       "ctaPrimary": "Hablemos de este barrio",
-      "ctaWhatsapp": "Contactar por WhatsApp"
+      "ctaWhatsapp": "Contactar por WhatsApp",
+      "creditsLink": "Créditos de imágenes"
     },
     "items": [
       {
@@ -526,6 +527,11 @@
       "kicker": "Contacto",
       "title": "Hablemos",
       "intro": "Cuéntanos cómo quieres vivir Barcelona y te acompañamos desde el primer momento."
+    },
+    "imageCredits": {
+      "kicker": "Créditos de imágenes",
+      "title": "Créditos de imágenes",
+      "intro": "Las imágenes que ilustran nuestra sección de barrios de Barcelona proceden de distintas fuentes y reflejan el carácter, la arquitectura y la identidad de cada barrio."
     }
   },
   "notFound": {
@@ -566,7 +572,8 @@
     "legal": {
       "notice": "Aviso legal",
       "privacy": "Política de privacidad",
-      "cookies": "Política de cookies"
+      "cookies": "Política de cookies",
+      "imageCredits": "Créditos de imágenes"
     },
     "rights": "Todos los derechos reservados.",
     "credit": "Diseño y desarrollo por <link>Åsa Eriksson</link>",
@@ -575,6 +582,28 @@
       "aicat": "AICAT {number}",
       "anpiff": "ANPIFF · Asociada nº {number}"
     }
+  },
+  "imageCredits": {
+    "introSecond": "A continuación, se indican sus autores, fuentes originales y licencias, así como las adaptaciones digitales realizadas, cuando corresponde.",
+    "empty": "Estamos completando esta información. Si eres autor o autora de alguna de las imágenes publicadas y echas en falta tu crédito, escríbenos y lo corregimos de inmediato.",
+    "overviewHeading": "Página de Barrios",
+    "overviewNote": "Las imágenes de la página general de Barrios son las mismas que ilustran cada barrio. Sus créditos figuran en la sección correspondiente:",
+    "overviewSeeIn": "Ver crédito en {barrio}",
+    "creator": "Autoría",
+    "source": "Fuente",
+    "sourceLink": "Ver original",
+    "licence": "Licencia",
+    "attribution": "Atribución",
+    "modifications": "Modificaciones",
+    "adaptedLicence": "Licencia de la imagen adaptada",
+    "modifiedFallback": "Imagen adaptada digitalmente respecto al original.",
+    "modifiedAiFallback": "Imagen adaptada digitalmente mediante inteligencia artificial.",
+    "licences": {
+      "publicDomain": "Dominio público",
+      "custom": "Licencia propia del autor",
+      "unknown": "Licencia pendiente de verificación"
+    },
+    "backHome": "Volver al inicio"
   },
   "legal": {
     "lastUpdated": "Última actualización",
@@ -603,7 +632,7 @@
       "useTitle": "Condiciones de uso",
       "useBody": "El acceso y uso de este sitio web atribuye la condición de usuario e implica la aceptación de las presentes condiciones. El usuario se compromete a hacer un uso adecuado de los contenidos y a no emplearlos para actividades ilícitas.",
       "ipTitle": "Propiedad intelectual e industrial",
-      "ipBody": "Todos los contenidos del sitio web (textos, imágenes, diseño, logotipos y código) son titularidad de Casa Madre o de terceros que han autorizado su uso, y están protegidos por la normativa de propiedad intelectual e industrial. Queda prohibida su reproducción sin autorización expresa.",
+      "ipBody": "Todos los contenidos del sitio web (textos, imágenes, diseño, logotipos y código) son titularidad de Casa Madre o de terceros que han autorizado su uso, y están protegidos por la normativa de propiedad intelectual e industrial. Queda prohibida su reproducción sin autorización expresa. Algunas fotografías de la sección de barrios pertenecen a terceros y se utilizan conforme a sus respectivas licencias; su autoría y licencia se detallan en la página de Créditos de imágenes.",
       "liabilityTitle": "Responsabilidad",
       "liabilityBody": "Casa Madre no se responsabiliza de los daños derivados del uso indebido del sitio ni de la información publicada por terceros. La información sobre propiedades es orientativa y no constituye oferta vinculante.",
       "lawTitle": "Legislación aplicable",

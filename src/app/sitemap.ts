@@ -20,7 +20,7 @@ const CONTENT_PATHS = [
   ...(JOURNAL_ENABLED ? ["journal"] : []),
   "contact",
 ];
-const LEGAL_PATHS = ["legal", "privacy", "cookies"];
+const LEGAL_PATHS = ["legal", "privacy", "cookies", "image-credits"];
 
 // hreflang alternates for a path across every locale.
 const altsFor = (path: string) =>

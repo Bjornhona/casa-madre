@@ -184,6 +184,71 @@ export type NeighbourhoodReference = {
   [internalGroqTypeReferenceTo]?: "neighbourhood";
 };
 
+export type ImageCredit = {
+  _id: string;
+  _type: "imageCredit";
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  title: string;
+  image?: {
+    asset?: SanityImageAssetReference;
+    media?: unknown;
+    hotspot?: SanityImageHotspot;
+    crop?: SanityImageCrop;
+    _type: "image";
+  };
+  neighbourhoods?: Array<
+    {
+      _key: string;
+    } & NeighbourhoodReference
+  >;
+  onOverview?: boolean;
+  originalTitle?: string;
+  creator?: string;
+  sourceUrl?: string;
+  extraAttribution?: string;
+  licence?:
+    | "cc-by-2.0"
+    | "cc-by-2.5"
+    | "cc-by-3.0"
+    | "cc-by-4.0"
+    | "cc-by-sa-2.0"
+    | "cc-by-sa-2.5"
+    | "cc-by-sa-3.0"
+    | "cc-by-sa-4.0"
+    | "cc0-1.0"
+    | "public-domain"
+    | "unsplash"
+    | "pexels"
+    | "custom"
+    | "unknown";
+  licenceUrl?: string;
+  attributionRequirements?: string;
+  modified?: boolean;
+  aiAssisted?: boolean;
+  modificationNote?: InternationalizedArrayText;
+  previousNotices?: string;
+  adaptedLicence?:
+    | "cc-by-2.0"
+    | "cc-by-2.5"
+    | "cc-by-3.0"
+    | "cc-by-4.0"
+    | "cc-by-sa-2.0"
+    | "cc-by-sa-2.5"
+    | "cc-by-sa-3.0"
+    | "cc-by-sa-4.0"
+    | "cc0-1.0"
+    | "public-domain"
+    | "unsplash"
+    | "pexels"
+    | "custom"
+    | "unknown";
+  adaptedLicenceUrl?: string;
+  verification?: "pending" | "verified" | "notPermitted";
+  notes?: string;
+};
+
 export type AgentReference = {
   _ref: string;
   _type: "reference";
@@ -497,6 +562,7 @@ export type AllSanitySchemaTypes =
   | Slug
   | Testimonial
   | NeighbourhoodReference
+  | ImageCredit
   | AgentReference
   | Property
   | Agent
@@ -673,7 +739,7 @@ export type NEIGHBOURHOOD_SLUGS_QUERY_RESULT = Array<{
 
 // Source: src/sanity/lib/queries.ts
 // Variable: NEIGHBOURHOOD_BY_SLUG_QUERY
-// Query: *[_type == "neighbourhood" && slug.current == $slug][0] {    _id,    name,    "slug": slug.current,    "blurb": coalesce(      blurb[language == $locale][0].value,      blurb[language == "es"][0].value    ),    "intro": coalesce(      intro[language == $locale][0].value,      intro[language == "es"][0].value    ),    "mobility": coalesce(      mobility[language == $locale][0].value,      mobility[language == "es"][0].value    ),    heroImage,    image,    gallery[]{ ... },    "highlights": highlights[]{      "label": coalesce(        label[language == $locale][0].value,        label[language == "es"][0].value      ),      "value": coalesce(        value[language == $locale][0].value,        value[language == "es"][0].value      )    },    "body": select(      $locale == "en" && defined(bodyEn) => bodyEn,      bodyEs    )  }
+// Query: *[_type == "neighbourhood" && slug.current == $slug][0] {    _id,    name,    "slug": slug.current,    "blurb": coalesce(      blurb[language == $locale][0].value,      blurb[language == "es"][0].value    ),    "intro": coalesce(      intro[language == $locale][0].value,      intro[language == "es"][0].value    ),    "mobility": coalesce(      mobility[language == $locale][0].value,      mobility[language == "es"][0].value    ),    heroImage,    image,    gallery[]{ ... },    "highlights": highlights[]{      "label": coalesce(        label[language == $locale][0].value,        label[language == "es"][0].value      ),      "value": coalesce(        value[language == $locale][0].value,        value[language == "es"][0].value      )    },    "body": select(      $locale == "en" && defined(bodyEn) => bodyEn,      bodyEs    ),    // Drives the discreet "Créditos de imágenes" link at the foot of the page:    // counted here rather than fetched separately, and only rendered when there    // is actually a credits section to jump to.    "imageCreditCount": count(*[_type == "imageCredit" && references(^._id)])  }
 export type NEIGHBOURHOOD_BY_SLUG_QUERY_RESULT = {
   _id: string;
   name: string;
@@ -747,7 +813,77 @@ export type NEIGHBOURHOOD_BY_SLUG_QUERY_RESULT = {
         _key: string;
       }
   > | null;
+  imageCreditCount: number;
 } | null;
+
+// Source: src/sanity/lib/queries.ts
+// Variable: NEIGHBOURHOOD_IMAGE_CREDITS_QUERY
+// Query: *[_type == "imageCredit"] | order(title asc) {    _id,    image,    onOverview,    originalTitle,    creator,    sourceUrl,    extraAttribution,    licence,    licenceUrl,    attributionRequirements,    modified,    aiAssisted,    "modificationNote": coalesce(      modificationNote[language == $locale][0].value,      modificationNote[language == "es"][0].value    ),    previousNotices,    adaptedLicence,    adaptedLicenceUrl,    "neighbourhoods": neighbourhoods[]->{      _id,      name,      "slug": slug.current,      order    }  }
+export type NEIGHBOURHOOD_IMAGE_CREDITS_QUERY_RESULT = Array<{
+  _id: string;
+  image: {
+    asset?: SanityImageAssetReference;
+    media?: unknown;
+    hotspot?: SanityImageHotspot;
+    crop?: SanityImageCrop;
+    _type: "image";
+  } | null;
+  onOverview: boolean | null;
+  originalTitle: string | null;
+  creator: string | null;
+  sourceUrl: string | null;
+  extraAttribution: string | null;
+  licence:
+    | "cc-by-2.0"
+    | "cc-by-2.5"
+    | "cc-by-3.0"
+    | "cc-by-4.0"
+    | "cc-by-sa-2.0"
+    | "cc-by-sa-2.5"
+    | "cc-by-sa-3.0"
+    | "cc-by-sa-4.0"
+    | "cc0-1.0"
+    | "custom"
+    | "pexels"
+    | "public-domain"
+    | "unknown"
+    | "unsplash"
+    | null;
+  licenceUrl: string | null;
+  attributionRequirements: string | null;
+  modified: boolean | null;
+  aiAssisted: boolean | null;
+  modificationNote: string | null;
+  previousNotices: string | null;
+  adaptedLicence:
+    | "cc-by-2.0"
+    | "cc-by-2.5"
+    | "cc-by-3.0"
+    | "cc-by-4.0"
+    | "cc-by-sa-2.0"
+    | "cc-by-sa-2.5"
+    | "cc-by-sa-3.0"
+    | "cc-by-sa-4.0"
+    | "cc0-1.0"
+    | "custom"
+    | "pexels"
+    | "public-domain"
+    | "unknown"
+    | "unsplash"
+    | null;
+  adaptedLicenceUrl: string | null;
+  neighbourhoods: Array<{
+    _id: string;
+    name: string;
+    slug: string;
+    order: number | null;
+  }> | null;
+}>;
+
+// Source: src/sanity/lib/queries.ts
+// Variable: OVERVIEW_IMAGE_CREDITS_COUNT_QUERY
+// Query: count(*[_type == "imageCredit" && onOverview == true])
+export type OVERVIEW_IMAGE_CREDITS_COUNT_QUERY_RESULT = number;
 
 // Source: src/sanity/lib/queries.ts
 // Variable: PUBLISHED_TESTIMONIALS_QUERY
@@ -920,7 +1056,9 @@ declare module "@sanity/client" {
     '\n  *[_type == "neighbourhood"] | order(order asc) {\n    _id,\n    name,\n    "slug": slug.current,\n    "blurb": coalesce(\n      blurb[language == $locale][0].value,\n      blurb[language == "es"][0].value\n    ),\n    image\n  }\n': NEIGHBOURHOODS_QUERY_RESULT;
     '\n  *[_type == "neighbourhood"] | order(order asc)[0...4] {\n    _id,\n    name,\n    "slug": slug.current,\n    "blurb": coalesce(\n      blurb[language == $locale][0].value,\n      blurb[language == "es"][0].value\n    ),\n    image\n  }\n': HOME_NEIGHBOURHOODS_QUERY_RESULT;
     '\n  *[_type == "neighbourhood" && defined(slug.current)] {\n    "slug": slug.current\n  }\n': NEIGHBOURHOOD_SLUGS_QUERY_RESULT;
-    '\n  *[_type == "neighbourhood" && slug.current == $slug][0] {\n    _id,\n    name,\n    "slug": slug.current,\n    "blurb": coalesce(\n      blurb[language == $locale][0].value,\n      blurb[language == "es"][0].value\n    ),\n    "intro": coalesce(\n      intro[language == $locale][0].value,\n      intro[language == "es"][0].value\n    ),\n    "mobility": coalesce(\n      mobility[language == $locale][0].value,\n      mobility[language == "es"][0].value\n    ),\n    heroImage,\n    image,\n    gallery[]{ ... },\n    "highlights": highlights[]{\n      "label": coalesce(\n        label[language == $locale][0].value,\n        label[language == "es"][0].value\n      ),\n      "value": coalesce(\n        value[language == $locale][0].value,\n        value[language == "es"][0].value\n      )\n    },\n    "body": select(\n      $locale == "en" && defined(bodyEn) => bodyEn,\n      bodyEs\n    )\n  }\n': NEIGHBOURHOOD_BY_SLUG_QUERY_RESULT;
+    '\n  *[_type == "neighbourhood" && slug.current == $slug][0] {\n    _id,\n    name,\n    "slug": slug.current,\n    "blurb": coalesce(\n      blurb[language == $locale][0].value,\n      blurb[language == "es"][0].value\n    ),\n    "intro": coalesce(\n      intro[language == $locale][0].value,\n      intro[language == "es"][0].value\n    ),\n    "mobility": coalesce(\n      mobility[language == $locale][0].value,\n      mobility[language == "es"][0].value\n    ),\n    heroImage,\n    image,\n    gallery[]{ ... },\n    "highlights": highlights[]{\n      "label": coalesce(\n        label[language == $locale][0].value,\n        label[language == "es"][0].value\n      ),\n      "value": coalesce(\n        value[language == $locale][0].value,\n        value[language == "es"][0].value\n      )\n    },\n    "body": select(\n      $locale == "en" && defined(bodyEn) => bodyEn,\n      bodyEs\n    ),\n    // Drives the discreet "Cr\xE9ditos de im\xE1genes" link at the foot of the page:\n    // counted here rather than fetched separately, and only rendered when there\n    // is actually a credits section to jump to.\n    "imageCreditCount": count(*[_type == "imageCredit" && references(^._id)])\n  }\n': NEIGHBOURHOOD_BY_SLUG_QUERY_RESULT;
+    '\n  *[_type == "imageCredit"] | order(title asc) {\n    _id,\n    image,\n    onOverview,\n    originalTitle,\n    creator,\n    sourceUrl,\n    extraAttribution,\n    licence,\n    licenceUrl,\n    attributionRequirements,\n    modified,\n    aiAssisted,\n    "modificationNote": coalesce(\n      modificationNote[language == $locale][0].value,\n      modificationNote[language == "es"][0].value\n    ),\n    previousNotices,\n    adaptedLicence,\n    adaptedLicenceUrl,\n    "neighbourhoods": neighbourhoods[]->{\n      _id,\n      name,\n      "slug": slug.current,\n      order\n    }\n  }\n': NEIGHBOURHOOD_IMAGE_CREDITS_QUERY_RESULT;
+    '\n  count(*[_type == "imageCredit" && onOverview == true])\n': OVERVIEW_IMAGE_CREDITS_COUNT_QUERY_RESULT;
     '\n  *[_type == "testimonial" && isPublished == true] | order(_createdAt desc) {\n    _id,\n    "quote": coalesce(\n      quote[language == $locale][0].value,\n      quote[language == "es"][0].value\n    ),\n    attribution\n  }\n': PUBLISHED_TESTIMONIALS_QUERY_RESULT;
     '\n  *[_type == "property" && isPublic == true && defined(slug.current)] {\n    "slug": slug.current\n  }\n': PROPERTY_SLUGS_QUERY_RESULT;
     '\n  *[_type == "property" && slug.current == $slug && isPublic == true][0] {\n    _id,\n    "title": coalesce(\n      title[language == $locale][0].value,\n      title[language == "es"][0].value\n    ),\n    "slug": slug.current,\n    "price": select(ocultarPrecio == true => null, price),\n    operation,\n    propertyType,\n    status,\n    ocultarPrecio,\n    "neighbourhood": neighbourhood->name,\n    surface,\n    bedrooms,\n    bathrooms,\n    "description": coalesce(\n      description[language == $locale][0].value,\n      description[language == "es"][0].value\n    ),\n    highlights,\n    gallery[]{ ... },\n    isPublic\n  }\n': PROPERTY_BY_SLUG_QUERY_RESULT;

@@ -180,6 +180,23 @@ export function NeighbourhoodView({ barrio }: { barrio: Neighbourhood }) {
               </dl>
             </div>
           )}
+
+          {/* Attribution for the licensed photographs above. Deliberately a
+              single quiet link rather than captions on the images: the licences
+              are satisfied on the credits page, and the gallery stays editorial.
+              Hidden when this barrio has no credited photograph — the anchor it
+              targets wouldn't exist. */}
+          {barrio.imageCreditCount > 0 && (
+            <div className="mt-14 border-t border-line pt-8">
+              <a
+                href={`/${locale}/image-credits#${barrio.slug}`}
+                className="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.16em] text-clay transition-colors duration-300 hover:text-brown focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brown focus-visible:ring-offset-2 focus-visible:ring-offset-ivory"
+              >
+                {t("creditsLink")}
+                <span aria-hidden>→</span>
+              </a>
+            </div>
+          )}
         </div>
       </section>
 
