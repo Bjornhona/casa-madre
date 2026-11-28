@@ -336,7 +336,8 @@
       "ctaBody": "Cuéntanos cómo quieres vivir el barrio y te acompañamos en la búsqueda.",
       "ctaPrimary": "Hablemos de este barrio",
       "ctaWhatsapp": "Contactar por WhatsApp",
-      "creditsLink": "Créditos de imágenes"
+      "creditsLink": "Créditos de imágenes",
+      "mapCreditLink": "Crédito del mapa"
     },
     "items": [
       {

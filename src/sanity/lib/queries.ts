@@ -164,6 +164,27 @@ export const NEIGHBOURHOOD_BY_SLUG_QUERY = defineQuery(`
       $locale == "en" && defined(bodyEn) => bodyEn,
       bodyEs
     ),
+    // Barrio map. Dimensions come along so the page can reserve the right box
+    // without cropping — the image is rendered whole, at its own aspect ratio.
+    "map": map{
+      asset,
+      "alt": coalesce(
+        alt[language == $locale][0].value,
+        alt[language == "es"][0].value
+      ),
+      "width": asset->metadata.dimensions.width,
+      "height": asset->metadata.dimensions.height
+    },
+    // The map's own credit entry, for the link under it. Matched on the asset
+    // the map actually uses, and restricted to credits that name this barrio:
+    // a record that exists but doesn't reference the barrio has no anchor in
+    // the barrio's section, so the link must stay hidden rather than dangle.
+    "mapCreditId": *[
+      _type == "imageCredit"
+      && defined(^.map.asset._ref)
+      && image.asset._ref == ^.map.asset._ref
+      && references(^._id)
+    ][0]._id,
     // Drives the discreet "Créditos de imágenes" link at the foot of the page:
     // counted here rather than fetched separately, and only rendered when there
     // is actually a credits section to jump to.

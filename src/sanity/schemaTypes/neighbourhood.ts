@@ -164,6 +164,23 @@ export const neighbourhood = defineType({
       ],
     }),
     defineField({
+      name: 'map',
+      title: 'Mapa',
+      description:
+        'Mapa del barrio. Selecciona la imagen de la biblioteca que ya tiene su crédito registrado, no subas una copia nueva: otra copia se mostrará igual, pero perderá su enlace de crédito.',
+      type: 'image',
+      group: 'media',
+      // No hotspot: a map must be shown whole, so there is nothing to crop to.
+      options: {hotspot: false},
+      fields: [
+        defineField({
+          name: 'alt',
+          title: 'Texto alternativo',
+          type: 'internationalizedArrayString',
+        }),
+      ],
+    }),
+    defineField({
       name: 'order',
       title: 'Orden de aparición',
       description:

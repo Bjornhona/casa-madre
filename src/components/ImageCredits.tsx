@@ -4,7 +4,11 @@ import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { Kicker } from "@/components/ui/Kicker";
 import { SerifHeading } from "@/components/ui/SerifHeading";
-import { groupCreditsByBarrio, splitOverviewCredits } from "@/lib/image-credits";
+import {
+  creditAnchor,
+  groupCreditsByBarrio,
+  splitOverviewCredits,
+} from "@/lib/image-credits";
 import { licenceFor, licenceHref } from "@/lib/image-licences";
 import { urlFor } from "@/sanity/lib/image";
 import type { NEIGHBOURHOOD_IMAGE_CREDITS_QUERY_RESULT } from "@/sanity/types.gen";
@@ -155,14 +159,6 @@ export async function ImageCredits({
     return rows;
   }
 
-  /**
-   * A shared photograph is listed under every barrio that uses it, so the
-   * anchor has to be scoped by section — two elements with the same `id` is
-   * invalid HTML, and the browser would always jump to the first one.
-   */
-  const anchorFor = (credit: Credit, scope: string) =>
-    `credit-${scope}-${credit._id}`;
-
   function Entry({ credit, scope }: { credit: Credit; scope: string }) {
     const rows = rowsFor(credit);
     const thumb = credit.image?.asset
@@ -171,7 +167,7 @@ export async function ImageCredits({
 
     return (
       <article
-        id={anchorFor(credit, scope)}
+        id={creditAnchor(credit._id, scope)}
         className="scroll-mt-28 border-t border-line pt-8 first:border-t-0 first:pt-0 sm:flex sm:gap-7"
       >
         {thumb && (
@@ -269,7 +265,7 @@ export async function ImageCredits({
                           return (
                             <li key={credit._id}>
                               <a
-                                href={`#${anchorFor(credit, barrio.slug)}`}
+                                href={`#${creditAnchor(credit._id, barrio.slug)}`}
                                 className="text-[11px] uppercase tracking-[0.16em] text-brown underline-offset-4 transition-opacity duration-300 hover:opacity-70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brown focus-visible:ring-offset-2 focus-visible:ring-offset-ivory"
                               >
                                 {t("overviewSeeIn", { barrio: barrio.name })}

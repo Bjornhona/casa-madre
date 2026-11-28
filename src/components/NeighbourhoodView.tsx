@@ -17,6 +17,8 @@ import {
 import { contactoHref } from "@/lib/contacto-href";
 import { paragraphs } from "@/lib/first-paragraph";
 import { filled } from "@/lib/content";
+import { cn } from "@/lib/cn";
+import { creditAnchor } from "@/lib/image-credits";
 import { urlFor } from "@/sanity/lib/image";
 import type { NEIGHBOURHOOD_BY_SLUG_QUERY_RESULT } from "@/sanity/types.gen";
 import { PageHero } from "./ui/PageHero";
@@ -26,6 +28,14 @@ export type HeroImage = { heroSrc: string; heroAlt: string; heroName: string; he
 
 // Public env — safe in the client bundle. Stripped to digits for the wa.me link.
 const WHATSAPP = (process.env.NEXT_PUBLIC_WHATSAPP ?? "").replace(/\D/g, "");
+
+/**
+ * Width requested from the Sanity CDN for the map. The originals are ~1288px
+ * and ~1.5 MB; this is ample for a column that never exceeds 24rem (plus
+ * retina) and cuts the payload by an order of magnitude. Paired with
+ * `fit("max")` so a smaller map is never upscaled and nothing is ever cropped.
+ */
+const MAP_WIDTH = 1000;
 
 export function NeighbourhoodView({ barrio }: { barrio: Neighbourhood }) {
   const t = useTranslations("barrios.detail");
@@ -48,6 +58,16 @@ export function NeighbourhoodView({ barrio }: { barrio: Neighbourhood }) {
   // so a field an editor opened and left blank renders nothing at all — no
   // heading, no rule, no spacing.
   const mobility = filled(paragraphs(barrio.mobility));
+
+  // An image field an editor opened and cleared leaves `{}` behind, so the
+  // asset — not the field — decides whether there is a map.
+  const map = barrio.map?.asset ? barrio.map : null;
+
+  // Only when the map's asset has a credit record that also names this barrio;
+  // the query returns null otherwise, and the link disappears with it.
+  const mapCreditHref = barrio.mapCreditId
+    ? `/${locale}/image-credits#${creditAnchor(barrio.mapCreditId, barrio.slug)}`
+    : null;
 
   const restrained = restrainedAnimation(reduce);
   const container = staggerContainer(reduce, 0.1);
@@ -105,8 +125,13 @@ export function NeighbourhoodView({ barrio }: { barrio: Neighbourhood }) {
           {/* Conexiones y movilidad — prose, so it sits with the editorial
               text it continues rather than after the gallery, which reads as a
               visual break. Same secondary-section treatment as Highlights
-              below: top rule, Kicker, then the copy. */}
-          {mobility.length > 0 && (
+              below: top rule, Kicker, then the copy.
+
+              The map belongs to this section rather than the gallery: it
+              answers the same question the transit copy does. Side by side at
+              desktop, stacked below it, and whichever of the two exists alone
+              carries the section on its own. */}
+          {(mobility.length > 0 || map) && (
             <motion.div
               variants={restrained}
               initial="hidden"
@@ -115,16 +140,64 @@ export function NeighbourhoodView({ barrio }: { barrio: Neighbourhood }) {
               className="mt-16 border-t border-line pt-10"
             >
               <Kicker>{t("mobilityLabel")}</Kicker>
-              {mobility.map((paragraph, i) => (
-                <p
-                  key={i}
-                  className={`max-w-[65ch] text-[17px] font-light leading-[1.7] text-deep/85 ${
-                    i === 0 ? "mt-8" : "mt-4"
-                  }`}
-                >
-                  {paragraph}
-                </p>
-              ))}
+
+              <div
+                className={cn(
+                  "mt-8",
+                  mobility.length > 0 &&
+                    map &&
+                    "grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)] lg:gap-14",
+                )}
+              >
+                {mobility.length > 0 && (
+                  <div>
+                    {mobility.map((paragraph, i) => (
+                      <p
+                        key={i}
+                        className={`max-w-[65ch] text-[17px] font-light leading-[1.7] text-deep/85 ${
+                          i === 0 ? "" : "mt-4"
+                        }`}
+                      >
+                        {paragraph}
+                      </p>
+                    ))}
+                  </div>
+                )}
+
+                {map && (
+                  // A map has to be legible as a whole, so it is never cropped:
+                  // no hotspot, no `fill`, no fixed-height box. Intrinsic
+                  // width/height reserve the right aspect before load, and
+                  // `h-auto` then lets the real image set its own height.
+                  <figure className={mobility.length > 0 ? "" : "max-w-[30rem]"}>
+                    <Image
+                      src={urlFor(map).width(MAP_WIDTH).fit("max").url()}
+                      alt={map.alt ?? ""}
+                      width={map.width ?? MAP_WIDTH}
+                      height={map.height ?? MAP_WIDTH}
+                      loading="lazy"
+                      sizes={
+                        mobility.length > 0
+                          ? "(min-width: 1024px) 24rem, 100vw"
+                          : "(min-width: 640px) 30rem, 100vw"
+                      }
+                      className="h-auto w-full rounded-card bg-cream object-contain"
+                    />
+
+                    {mapCreditHref && (
+                      <figcaption className="mt-3">
+                        <a
+                          href={mapCreditHref}
+                          className="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.16em] text-clay transition-colors duration-300 hover:text-brown focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brown focus-visible:ring-offset-2 focus-visible:ring-offset-ivory"
+                        >
+                          {t("mapCreditLink")}
+                          <span aria-hidden>→</span>
+                        </a>
+                      </figcaption>
+                    )}
+                  </figure>
+                )}
+              </div>
             </motion.div>
           )}
 

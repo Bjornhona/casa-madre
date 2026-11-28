@@ -439,6 +439,14 @@ export type Neighbourhood = {
     _type: "image";
     _key: string;
   }>;
+  map?: {
+    asset?: SanityImageAssetReference;
+    media?: unknown;
+    hotspot?: SanityImageHotspot;
+    crop?: SanityImageCrop;
+    alt?: InternationalizedArrayString;
+    _type: "image";
+  };
   order?: number;
 };
 
@@ -739,7 +747,7 @@ export type NEIGHBOURHOOD_SLUGS_QUERY_RESULT = Array<{
 
 // Source: src/sanity/lib/queries.ts
 // Variable: NEIGHBOURHOOD_BY_SLUG_QUERY
-// Query: *[_type == "neighbourhood" && slug.current == $slug][0] {    _id,    name,    "slug": slug.current,    "blurb": coalesce(      blurb[language == $locale][0].value,      blurb[language == "es"][0].value    ),    "intro": coalesce(      intro[language == $locale][0].value,      intro[language == "es"][0].value    ),    "mobility": coalesce(      mobility[language == $locale][0].value,      mobility[language == "es"][0].value    ),    heroImage,    image,    gallery[]{ ... },    "highlights": highlights[]{      "label": coalesce(        label[language == $locale][0].value,        label[language == "es"][0].value      ),      "value": coalesce(        value[language == $locale][0].value,        value[language == "es"][0].value      )    },    "body": select(      $locale == "en" && defined(bodyEn) => bodyEn,      bodyEs    ),    // Drives the discreet "Créditos de imágenes" link at the foot of the page:    // counted here rather than fetched separately, and only rendered when there    // is actually a credits section to jump to.    "imageCreditCount": count(*[_type == "imageCredit" && references(^._id)])  }
+// Query: *[_type == "neighbourhood" && slug.current == $slug][0] {    _id,    name,    "slug": slug.current,    "blurb": coalesce(      blurb[language == $locale][0].value,      blurb[language == "es"][0].value    ),    "intro": coalesce(      intro[language == $locale][0].value,      intro[language == "es"][0].value    ),    "mobility": coalesce(      mobility[language == $locale][0].value,      mobility[language == "es"][0].value    ),    heroImage,    image,    gallery[]{ ... },    "highlights": highlights[]{      "label": coalesce(        label[language == $locale][0].value,        label[language == "es"][0].value      ),      "value": coalesce(        value[language == $locale][0].value,        value[language == "es"][0].value      )    },    "body": select(      $locale == "en" && defined(bodyEn) => bodyEn,      bodyEs    ),    // Barrio map. Dimensions come along so the page can reserve the right box    // without cropping — the image is rendered whole, at its own aspect ratio.    "map": map{      asset,      "alt": coalesce(        alt[language == $locale][0].value,        alt[language == "es"][0].value      ),      "width": asset->metadata.dimensions.width,      "height": asset->metadata.dimensions.height    },    // The map's own credit entry, for the link under it. Matched on the asset    // the map actually uses, and restricted to credits that name this barrio:    // a record that exists but doesn't reference the barrio has no anchor in    // the barrio's section, so the link must stay hidden rather than dangle.    "mapCreditId": *[      _type == "imageCredit"      && defined(^.map.asset._ref)      && image.asset._ref == ^.map.asset._ref      && references(^._id)    ][0]._id,    // Drives the discreet "Créditos de imágenes" link at the foot of the page:    // counted here rather than fetched separately, and only rendered when there    // is actually a credits section to jump to.    "imageCreditCount": count(*[_type == "imageCredit" && references(^._id)])  }
 export type NEIGHBOURHOOD_BY_SLUG_QUERY_RESULT = {
   _id: string;
   name: string;
@@ -813,6 +821,13 @@ export type NEIGHBOURHOOD_BY_SLUG_QUERY_RESULT = {
         _key: string;
       }
   > | null;
+  map: {
+    asset: SanityImageAssetReference | null;
+    alt: string | null;
+    width: number | null;
+    height: number | null;
+  } | null;
+  mapCreditId: string | null;
   imageCreditCount: number;
 } | null;
 
@@ -1056,7 +1071,7 @@ declare module "@sanity/client" {
     '\n  *[_type == "neighbourhood"] | order(order asc) {\n    _id,\n    name,\n    "slug": slug.current,\n    "blurb": coalesce(\n      blurb[language == $locale][0].value,\n      blurb[language == "es"][0].value\n    ),\n    image\n  }\n': NEIGHBOURHOODS_QUERY_RESULT;
     '\n  *[_type == "neighbourhood"] | order(order asc)[0...4] {\n    _id,\n    name,\n    "slug": slug.current,\n    "blurb": coalesce(\n      blurb[language == $locale][0].value,\n      blurb[language == "es"][0].value\n    ),\n    image\n  }\n': HOME_NEIGHBOURHOODS_QUERY_RESULT;
     '\n  *[_type == "neighbourhood" && defined(slug.current)] {\n    "slug": slug.current\n  }\n': NEIGHBOURHOOD_SLUGS_QUERY_RESULT;
-    '\n  *[_type == "neighbourhood" && slug.current == $slug][0] {\n    _id,\n    name,\n    "slug": slug.current,\n    "blurb": coalesce(\n      blurb[language == $locale][0].value,\n      blurb[language == "es"][0].value\n    ),\n    "intro": coalesce(\n      intro[language == $locale][0].value,\n      intro[language == "es"][0].value\n    ),\n    "mobility": coalesce(\n      mobility[language == $locale][0].value,\n      mobility[language == "es"][0].value\n    ),\n    heroImage,\n    image,\n    gallery[]{ ... },\n    "highlights": highlights[]{\n      "label": coalesce(\n        label[language == $locale][0].value,\n        label[language == "es"][0].value\n      ),\n      "value": coalesce(\n        value[language == $locale][0].value,\n        value[language == "es"][0].value\n      )\n    },\n    "body": select(\n      $locale == "en" && defined(bodyEn) => bodyEn,\n      bodyEs\n    ),\n    // Drives the discreet "Cr\xE9ditos de im\xE1genes" link at the foot of the page:\n    // counted here rather than fetched separately, and only rendered when there\n    // is actually a credits section to jump to.\n    "imageCreditCount": count(*[_type == "imageCredit" && references(^._id)])\n  }\n': NEIGHBOURHOOD_BY_SLUG_QUERY_RESULT;
+    '\n  *[_type == "neighbourhood" && slug.current == $slug][0] {\n    _id,\n    name,\n    "slug": slug.current,\n    "blurb": coalesce(\n      blurb[language == $locale][0].value,\n      blurb[language == "es"][0].value\n    ),\n    "intro": coalesce(\n      intro[language == $locale][0].value,\n      intro[language == "es"][0].value\n    ),\n    "mobility": coalesce(\n      mobility[language == $locale][0].value,\n      mobility[language == "es"][0].value\n    ),\n    heroImage,\n    image,\n    gallery[]{ ... },\n    "highlights": highlights[]{\n      "label": coalesce(\n        label[language == $locale][0].value,\n        label[language == "es"][0].value\n      ),\n      "value": coalesce(\n        value[language == $locale][0].value,\n        value[language == "es"][0].value\n      )\n    },\n    "body": select(\n      $locale == "en" && defined(bodyEn) => bodyEn,\n      bodyEs\n    ),\n    // Barrio map. Dimensions come along so the page can reserve the right box\n    // without cropping \u2014 the image is rendered whole, at its own aspect ratio.\n    "map": map{\n      asset,\n      "alt": coalesce(\n        alt[language == $locale][0].value,\n        alt[language == "es"][0].value\n      ),\n      "width": asset->metadata.dimensions.width,\n      "height": asset->metadata.dimensions.height\n    },\n    // The map\'s own credit entry, for the link under it. Matched on the asset\n    // the map actually uses, and restricted to credits that name this barrio:\n    // a record that exists but doesn\'t reference the barrio has no anchor in\n    // the barrio\'s section, so the link must stay hidden rather than dangle.\n    "mapCreditId": *[\n      _type == "imageCredit"\n      && defined(^.map.asset._ref)\n      && image.asset._ref == ^.map.asset._ref\n      && references(^._id)\n    ][0]._id,\n    // Drives the discreet "Cr\xE9ditos de im\xE1genes" link at the foot of the page:\n    // counted here rather than fetched separately, and only rendered when there\n    // is actually a credits section to jump to.\n    "imageCreditCount": count(*[_type == "imageCredit" && references(^._id)])\n  }\n': NEIGHBOURHOOD_BY_SLUG_QUERY_RESULT;
     '\n  *[_type == "imageCredit"] | order(title asc) {\n    _id,\n    image,\n    onOverview,\n    originalTitle,\n    creator,\n    sourceUrl,\n    extraAttribution,\n    licence,\n    licenceUrl,\n    attributionRequirements,\n    modified,\n    aiAssisted,\n    "modificationNote": coalesce(\n      modificationNote[language == $locale][0].value,\n      modificationNote[language == "es"][0].value\n    ),\n    previousNotices,\n    adaptedLicence,\n    adaptedLicenceUrl,\n    "neighbourhoods": neighbourhoods[]->{\n      _id,\n      name,\n      "slug": slug.current,\n      order\n    }\n  }\n': NEIGHBOURHOOD_IMAGE_CREDITS_QUERY_RESULT;
     '\n  count(*[_type == "imageCredit" && onOverview == true])\n': OVERVIEW_IMAGE_CREDITS_COUNT_QUERY_RESULT;
     '\n  *[_type == "testimonial" && isPublished == true] | order(_createdAt desc) {\n    _id,\n    "quote": coalesce(\n      quote[language == $locale][0].value,\n      quote[language == "es"][0].value\n    ),\n    attribution\n  }\n': PUBLISHED_TESTIMONIALS_QUERY_RESULT;

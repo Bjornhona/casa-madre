@@ -8,6 +8,20 @@
  * credit shape so they can be exercised with plain objects.
  */
 
+/**
+ * The HTML anchor for one credit entry on the credits page.
+ *
+ * Scoped, because a photograph shared by two barrios is listed under both and
+ * two elements may not carry the same `id`. `scope` is the barrio slug, or
+ * "overview" for a photograph used only on the Barrios overview page.
+ *
+ * Lives here rather than in the credits page because the barrio pages link
+ * *into* these anchors — two components deriving the same string independently
+ * is the kind of coupling that breaks silently the first time it changes.
+ */
+export const creditAnchor = (creditId: string, scope: string) =>
+  `credit-${scope}-${creditId}`;
+
 type BarrioRef = {
   name: string;
   slug: string;

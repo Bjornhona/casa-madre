@@ -336,7 +336,8 @@
       "ctaBody": "Tell us how you want to live the neighbourhood and we'll guide your search.",
       "ctaPrimary": "Let's talk about this neighbourhood",
       "ctaWhatsapp": "Contact on WhatsApp",
-      "creditsLink": "Image credits"
+      "creditsLink": "Image credits",
+      "mapCreditLink": "Map credit"
     },
     "items": [
       {
