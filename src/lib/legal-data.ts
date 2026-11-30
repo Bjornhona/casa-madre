@@ -71,7 +71,15 @@ export const formatLegalAddress = (): string => {
   // Postcode and city form one segment ("08001 Barcelona"), so a missing
   // postcode must not leave the city orphaned behind a space.
   const locality = [a.postalCode, a.city].filter(Boolean).join(" ");
-  return [a.street, locality, a.region, a.country].filter(Boolean).join(", ");
+  // Barcelona city sits in the province of the same name, so printing both
+  // reads as a duplication bug ("Barcelona, Barcelona, España") rather than an
+  // address — most visibly while the street and postcode are still unconfirmed
+  // and there is nothing in front of them. Drop the region when it only
+  // repeats the city. Compared loosely so a later "BARCELONA " still collapses.
+  const sameAsCity =
+    a.region.trim().toLocaleLowerCase() === a.city.trim().toLocaleLowerCase();
+  const region = sameAsCity ? "" : a.region;
+  return [a.street, locality, region, a.country].filter(Boolean).join(", ");
 };
 
 /**

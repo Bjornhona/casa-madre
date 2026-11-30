@@ -11,7 +11,6 @@ import { legalMetadata } from "@/lib/page-metadata";
 import {
   LEGAL_DATA,
   formatLegalAddress,
-  missingRecommendedLegalData,
   missingRequiredLegalData,
 } from "@/lib/legal-data";
 import { resolveLegalLines, resolveLegalText } from "@/lib/legal-text";
@@ -79,19 +78,16 @@ export default async function PrivacidadPage({
     );
   }
 
-  // formatLegalAddress() is never empty on its own: city, region and country
-  // are constants in LEGAL_DATA, so an unset street and postcode still leave
-  // "Barcelona, Barcelona, España" — which is not an address, and publishing it
-  // as this controller's domicilio would be worse than saying nothing. Only the
-  // street and postcode come from the client, and those are what
-  // missingRecommendedLegalData() reports, so treat the line as absent until
-  // they arrive and let resolveLegalText drop it, as the canonical file asks.
-  const addressIncomplete = missingRecommendedLegalData().length > 0;
-
   const values = {
     LEGAL_NAME: LEGAL_DATA.legalName,
     NIF: LEGAL_DATA.taxId,
-    ADDRESS: addressIncomplete ? "" : formatLegalAddress(),
+    // Straight from the shared helper, exactly as /legal and the ficha do, so
+    // all three disclosures show one address. It never comes back empty (city
+    // and country are constants), so the Domicilio line always renders — while
+    // the street and postcode are unconfirmed it shortens to the city rather
+    // than disappearing. The canonical file's "omit the line" rule therefore
+    // applies in practice only to [NIF] and [PHONE].
+    ADDRESS: formatLegalAddress(),
     EMAIL: LEGAL_DATA.email,
     PHONE: LEGAL_DATA.phone,
   };
