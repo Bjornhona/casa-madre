@@ -51,5 +51,58 @@ for (const locale of LOCALES) {
         /noindex/,
       );
     });
+
+    /**
+     * The legal documents are deliberately *not* gated: someone who follows
+     * the holding page's contact links has to be able to read what happens to
+     * their data. They are the only real pages reachable while the hold is on,
+     * so each has to carry its own noindex — the holding page is no longer
+     * there to do it for them.
+     */
+    test("keeps the legal documents readable through the gate", async ({
+      page,
+    }) => {
+      const routes = [
+        { path: "legal", heading: CATALOGS[locale].legal.aviso.title },
+        { path: "privacy", heading: CATALOGS[locale].legal.privacidad.title },
+        { path: "cookies", heading: CATALOGS[locale].legal.cookies.title },
+      ];
+
+      for (const route of routes) {
+        await page.goto(`/${locale}/${route.path}`);
+        await expect(page).toHaveURL(new RegExp(`/${locale}/${route.path}$`));
+
+        // Real content, not the holding page.
+        await expect(
+          page.getByRole("heading", { level: 1, name: route.heading }),
+        ).toBeVisible();
+        await expect(page.locator("footer nav")).toBeVisible();
+
+        // ...but still out of the index while the hold is on.
+        await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
+          "content",
+          /noindex/,
+        );
+      }
+    });
+
+    test("the privacy policy renders its full approved text", async ({
+      page,
+    }) => {
+      const privacy = CATALOGS[locale].legal.privacidad;
+      await page.goto(`/${locale}/privacy`);
+
+      // Every section, in the catalog's order — which is the canonical
+      // document's order (asserted in src/lib/legal-text.test.ts).
+      const headings = await page
+        .getByRole("heading", { level: 2 })
+        .allTextContents();
+      expect(headings).toEqual(privacy.sections.map((s) => s.heading));
+
+      // The cookie-policy link in section 7 resolves inside this locale.
+      await expect(
+        page.locator(`a[href="/${locale}/cookies"]`).first(),
+      ).toBeVisible();
+    });
   });
 }

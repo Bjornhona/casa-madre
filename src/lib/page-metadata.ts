@@ -54,9 +54,15 @@ const LEGAL_LABEL: Record<string, string> = {
 };
 
 /**
- * Localized metadata for the legal placeholder routes. Title comes from the
+ * Localized metadata for the legal routes. Title comes from the
  * `footer.legal.*` labels; description reuses the brand tagline. Emits canonical
  * + hreflang alternates so these routes match the rest of the site.
+ *
+ * These routes are excluded from the holding-page gate (see UNGATED in
+ * src/proxy.ts) so they stay readable during the hold — which means they are
+ * the only real pages a crawler can reach while it is on, and the only ones
+ * that have to say `noindex` for themselves. Every other route is still
+ * rewritten to the holding page, which carries its own.
  */
 export async function legalMetadata(
   locale: string,
@@ -67,10 +73,12 @@ export async function legalMetadata(
   const title = t(`legal.${LEGAL_LABEL[segment]}`);
   const description = t("tagline");
   const url = `/${locale}${path}`;
+  const holdingPage = process.env.NEXT_PUBLIC_COMING_SOON === "true";
 
   return {
     title,
     description,
+    ...(holdingPage ? { robots: { index: false, follow: false } } : {}),
     alternates: {
       canonical: url,
       languages: {

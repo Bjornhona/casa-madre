@@ -641,21 +641,201 @@
     },
     "privacidad": {
       "title": "Privacy Policy",
-      "intro": "Casa Madre respects your privacy and processes your personal data in accordance with Regulation (EU) 2016/679 (GDPR) and Spanish Organic Law 3/2018 (LOPDGDD).",
-      "responsibleTitle": "Data controller",
-      "dataTitle": "Data we collect",
-      "dataBody": "We collect the data you provide through the contact form: name, email, phone, area of interest, budget and the message you send us.",
-      "purposeTitle": "Purpose of processing",
-      "purposeBody": "We use your data solely to respond to your request, manage our relationship and provide information about our services. It is not used for automated decisions or profiling.",
-      "legalBasisTitle": "Legal basis",
-      "legalBasisBody": "The legal basis is your consent, given when you submit the form, and Casa Madre's legitimate interest in responding to your enquiry.",
-      "retentionTitle": "Retention",
-      "retentionBody": "We keep your data for as long as necessary to handle your request and, thereafter, for any legally required periods. It is then securely deleted.",
-      "sharingTitle": "Recipients",
-      "sharingBody": "We do not share your data with third parties, except where legally required or with providers delivering necessary services (e.g. email delivery) under the corresponding data processing agreement.",
-      "rightsTitle": "Your rights",
-      "rightsBody": "You may exercise your rights of access, rectification, erasure, objection, restriction and portability by writing to our contact email. You may also lodge a complaint with the Spanish Data Protection Agency (www.aepd.es).",
-      "contactBody": "For any question about your data, contact us using the details provided."
+      "lastUpdated": "November 2026",
+      "intro": "At Casa Madre, confidentiality is part of how we work. We handle your personal data with discretion and only to the extent necessary, in accordance with the General Data Protection Regulation (EU) 2016/679 (GDPR), Spanish Organic Law 3/2018 on Personal Data Protection and the Guarantee of Digital Rights (LOPDGDD), and Law 34/2002 on Information Society Services (LSSI).",
+      "sections": [
+        {
+          "heading": "1. Data controller",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "[LEGAL_NAME], trading as Casa Madre."
+            },
+            {
+              "type": "ul",
+              "items": [
+                "Tax ID (NIF): [NIF]",
+                "Address: [ADDRESS]",
+                "Email: [EMAIL]",
+                "Telephone: [PHONE]"
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "2. What data we process",
+          "blocks": [
+            {
+              "type": "ul",
+              "items": [
+                "Identification and contact details: name, email address, telephone number.",
+                "Information about what you are looking for or what you ask us to do: property type, area, budget, details of your property.",
+                "If we work together: the data needed for the transaction, including identity documents and the information the law requires us to collect.",
+                "The content of your communications with us."
+              ]
+            },
+            {
+              "type": "p",
+              "text": "Please do not send us health data or other special categories of personal data."
+            }
+          ]
+        },
+        {
+          "heading": "3. Purposes, legal basis and retention",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "**Responding to your enquiries** (contact form, email, telephone or WhatsApp)"
+            },
+            {
+              "type": "ul",
+              "items": [
+                "Legal basis: taking steps at your request prior to entering into a contract (Art. 6(1)(b) GDPR), and our legitimate interest in responding to people who contact us (Art. 6(1)(f) GDPR).",
+                "Retention: for as long as needed to respond, and up to one year afterwards for follow-up, unless a business relationship begins."
+              ]
+            },
+            {
+              "type": "p",
+              "text": "**Providing our services** (buying and selling, rentals, property search, investment, renovation, relocation, concierge, and advice coordinated with our network of professionals)"
+            },
+            {
+              "type": "ul",
+              "items": [
+                "Legal basis: performance of the contract or engagement (Art. 6(1)(b) GDPR).",
+                "Retention: for the duration of the relationship and then for the applicable legal periods: six years for commercial and accounting records, and the limitation periods for tax obligations and possible legal claims."
+              ]
+            },
+            {
+              "type": "p",
+              "text": "**Complying with anti-money-laundering law**"
+            },
+            {
+              "type": "ul",
+              "items": [
+                "Legal basis: compliance with a legal obligation (Art. 6(1)(c) GDPR). As estate agents, we are required by Spanish Law 10/2010 to identify our clients and keep certain records.",
+                "Retention: ten years from the end of the relationship or transaction, as that law requires."
+              ]
+            },
+            {
+              "type": "p",
+              "text": "**Sending you marketing communications** about properties and services"
+            },
+            {
+              "type": "ul",
+              "items": [
+                "Legal basis: your consent (Art. 6(1)(a) GDPR and Art. 21 LSSI). If you are already a client, we may send you information about services similar to those you engaged (Art. 21(2) LSSI).",
+                "Retention: until you withdraw your consent or unsubscribe, which you can do at any time and from every message."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "4. Required data and minimum age",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Fields marked as required are needed to handle your request; without them we cannot do so. You must be at least 14 years old to provide us with personal data (Art. 7 LOPDGDD)."
+            }
+          ]
+        },
+        {
+          "heading": "5. Recipients",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "We do not sell your data or share it for marketing purposes. We share it only in these cases:"
+            },
+            {
+              "type": "ul",
+              "items": [
+                "**Providers who supply services to us**, such as web hosting, content management and email. They act as processors, only on our instructions and under contract (Art. 28 GDPR).",
+                "**Parties needed for your transaction**, where required to carry it out: the other party to the sale or rental, notaries, land registries, banks, advisers and other agents collaborating on it.",
+                "**Professionals in our network**, when you ask us for a service they provide (for example renovation, relocation or concierge). Each processes your data as an independent controller.",
+                "**Public authorities**, where there is a legal obligation."
+              ]
+            },
+            {
+              "type": "p",
+              "text": "If you contact us via WhatsApp, that service is provided by WhatsApp Ireland Limited, which processes data under its own privacy policy."
+            }
+          ]
+        },
+        {
+          "heading": "6. International transfers",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Some of our providers may process data outside the European Economic Area, in particular in the United States. In those cases the transfer relies on an adequacy decision of the European Commission, such as the EU-US Data Privacy Framework for certified companies, or on the standard contractual clauses approved by the Commission. You may ask us for more information about these safeguards."
+            }
+          ]
+        },
+        {
+          "heading": "7. Cookies",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "This website uses only technical cookies that are necessary for it to work and do not require your consent. Details are in our [COOKIE_POLICY: Cookie Policy]."
+            }
+          ]
+        },
+        {
+          "heading": "8. Your rights",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "You may at any time exercise your rights of access, rectification, erasure, objection, restriction of processing and data portability, and withdraw any consent you have given, without affecting the lawfulness of processing before its withdrawal. We do not make decisions based solely on automated processing."
+            },
+            {
+              "type": "p",
+              "text": "To exercise them, email [EMAIL] with the subject line \"Data protection\", stating which right you wish to exercise. We will only ask you to prove your identity if we have reasonable doubts about it. We will reply within one month."
+            },
+            {
+              "type": "p",
+              "text": "Where the law requires us to keep certain data, we will keep it blocked, without using it, until that period ends."
+            },
+            {
+              "type": "p",
+              "text": "If you believe we have not handled your data correctly, you may lodge a complaint with the Spanish Data Protection Agency (www.aepd.es)."
+            }
+          ]
+        },
+        {
+          "heading": "9. Security",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "We apply technical and organisational measures appropriate to the risk to protect your data against loss, alteration or unauthorised access."
+            }
+          ]
+        },
+        {
+          "heading": "10. Keeping your data accurate",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Please let us know of any changes to your data so that we can keep it up to date."
+            }
+          ]
+        },
+        {
+          "heading": "11. Links to other websites",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "This website may contain links to third-party sites. We are not responsible for their privacy policies, so we recommend that you read them."
+            }
+          ]
+        },
+        {
+          "heading": "12. Changes to this policy",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "We may update this policy to reflect changes in the law or in our services. We recommend that you review it periodically."
+            }
+          ]
+        }
+      ]
     },
     "cookies": {
       "title": "Cookie Policy",

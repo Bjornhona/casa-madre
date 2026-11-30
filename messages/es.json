@@ -640,22 +640,202 @@
       "lawBody": "Las presentes condiciones se rigen por la legislación española. Para cualquier controversia, las partes se someten a los juzgados y tribunales que correspondan conforme a derecho."
     },
     "privacidad": {
-      "title": "Política de Privacidad",
-      "intro": "Casa Madre respeta tu privacidad y trata tus datos personales conforme al Reglamento (UE) 2016/679 (RGPD) y a la Ley Orgánica 3/2018 (LOPDGDD).",
-      "responsibleTitle": "Responsable del tratamiento",
-      "dataTitle": "Datos que recopilamos",
-      "dataBody": "Recopilamos los datos que nos facilitas a través del formulario de contacto: nombre, correo electrónico, teléfono, zona de interés, presupuesto y el mensaje que nos envíes.",
-      "purposeTitle": "Finalidad del tratamiento",
-      "purposeBody": "Utilizamos tus datos únicamente para responder a tu solicitud, gestionar la relación y ofrecerte información sobre nuestros servicios. No se utilizan para decisiones automatizadas ni elaboración de perfiles.",
-      "legalBasisTitle": "Base legal",
-      "legalBasisBody": "La base legal es tu consentimiento, que otorgas al enviar el formulario, y el interés legítimo de Casa Madre en atender tu consulta.",
-      "retentionTitle": "Conservación",
-      "retentionBody": "Conservamos tus datos durante el tiempo necesario para atender tu solicitud y, posteriormente, durante los plazos legalmente exigidos. Después se suprimen de forma segura.",
-      "sharingTitle": "Destinatarios",
-      "sharingBody": "No cedemos tus datos a terceros, salvo obligación legal o a proveedores que prestan servicios necesarios (por ejemplo, envío de correo) bajo el correspondiente contrato de tratamiento.",
-      "rightsTitle": "Tus derechos",
-      "rightsBody": "Puedes ejercer tus derechos de acceso, rectificación, supresión, oposición, limitación y portabilidad escribiendo a nuestro correo de contacto. También puedes reclamar ante la Agencia Española de Protección de Datos (www.aepd.es).",
-      "contactBody": "Para cualquier cuestión sobre tus datos, escríbenos a través de los datos de contacto indicados."
+      "title": "Política de privacidad",
+      "lastUpdated": "noviembre de 2026",
+      "intro": "En Casa Madre la confidencialidad forma parte de nuestra manera de trabajar. Tratamos tus datos personales con discreción y solo en la medida necesaria, de acuerdo con el Reglamento General de Protección de Datos (UE) 2016/679 (RGPD), la Ley Orgánica 3/2018 de Protección de Datos Personales y garantía de los derechos digitales (LOPDGDD) y la Ley 34/2002 de servicios de la sociedad de la información (LSSI).",
+      "sections": [
+        {
+          "heading": "1. Responsable del tratamiento",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "[LEGAL_NAME], que opera con el nombre comercial Casa Madre."
+            },
+            {
+              "type": "ul",
+              "items": [
+                "NIF: [NIF]",
+                "Domicilio: [ADDRESS]",
+                "Correo electrónico: [EMAIL]",
+                "Teléfono: [PHONE]"
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "2. Qué datos tratamos",
+          "blocks": [
+            {
+              "type": "ul",
+              "items": [
+                "Datos identificativos y de contacto: nombre, correo electrónico, teléfono.",
+                "Información sobre lo que buscas o lo que nos encargas: tipo de propiedad, zona, presupuesto, características de tu inmueble.",
+                "Si llegamos a trabajar juntos: los datos necesarios para la operación, incluida la documentación de identidad y la información que la ley nos obliga a recabar.",
+                "El contenido de las comunicaciones que mantengas con nosotras."
+              ]
+            },
+            {
+              "type": "p",
+              "text": "Te pedimos que no nos facilites datos de salud ni otros datos especialmente protegidos."
+            }
+          ]
+        },
+        {
+          "heading": "3. Finalidades, base jurídica y plazo de conservación",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "**Atender tus consultas** (formulario de contacto, correo electrónico, teléfono o WhatsApp)"
+            },
+            {
+              "type": "ul",
+              "items": [
+                "Base jurídica: la aplicación de medidas precontractuales a tu petición (art. 6.1.b RGPD) y nuestro interés legítimo en responder a quien se dirige a nosotras (art. 6.1.f RGPD).",
+                "Conservación: el tiempo necesario para responder y hasta un año después para dar seguimiento, salvo que se inicie una relación comercial."
+              ]
+            },
+            {
+              "type": "p",
+              "text": "**Prestar nuestros servicios** (compraventa, alquiler, búsqueda de propiedades, inversión, reformas, relocation, concierge y asesoramiento coordinado con nuestra red de profesionales)"
+            },
+            {
+              "type": "ul",
+              "items": [
+                "Base jurídica: la ejecución del contrato o encargo (art. 6.1.b RGPD).",
+                "Conservación: mientras dure la relación y, después, durante los plazos legales aplicables: seis años para la documentación mercantil y contable, y el plazo de prescripción de las obligaciones fiscales y de las posibles acciones legales."
+              ]
+            },
+            {
+              "type": "p",
+              "text": "**Cumplir la normativa de prevención del blanqueo de capitales**"
+            },
+            {
+              "type": "ul",
+              "items": [
+                "Base jurídica: el cumplimiento de una obligación legal (art. 6.1.c RGPD). Como agentes inmobiliarias estamos obligadas por la Ley 10/2010 a identificar a nuestros clientes y conservar determinada documentación.",
+                "Conservación: diez años desde la finalización de la relación o de la operación, según exige dicha ley."
+              ]
+            },
+            {
+              "type": "p",
+              "text": "**Enviarte comunicaciones comerciales** sobre propiedades y servicios"
+            },
+            {
+              "type": "ul",
+              "items": [
+                "Base jurídica: tu consentimiento (art. 6.1.a RGPD y art. 21 LSSI). Si ya eres cliente, podremos enviarte información sobre servicios similares a los contratados (art. 21.2 LSSI).",
+                "Conservación: hasta que retires tu consentimiento o te des de baja, algo que puedes hacer en cualquier momento y en cada comunicación."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "4. Datos obligatorios y edad mínima",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Los campos marcados como obligatorios son necesarios para atender tu solicitud; sin ellos no podremos hacerlo. Para facilitarnos datos personales debes tener al menos 14 años (art. 7 LOPDGDD)."
+            }
+          ]
+        },
+        {
+          "heading": "5. Destinatarios",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "No vendemos tus datos ni los cedemos con fines comerciales. Solo los compartimos en estos casos:"
+            },
+            {
+              "type": "ul",
+              "items": [
+                "**Proveedores que nos prestan servicios**, como alojamiento web, gestión de contenidos y correo electrónico. Actúan como encargados del tratamiento, únicamente siguiendo nuestras instrucciones y bajo contrato (art. 28 RGPD).",
+                "**Partes necesarias para tu operación**, cuando sea preciso para llevarla a cabo: la otra parte de la compraventa o del alquiler, notarías, registros, entidades financieras, asesores y otros agentes que colaboren en ella.",
+                "**Profesionales de nuestra red**, cuando nos pidas un servicio que ellos prestan (por ejemplo, reformas, relocation o concierge). Cada uno trata tus datos como responsable independiente.",
+                "**Administraciones públicas y autoridades**, cuando exista una obligación legal."
+              ]
+            },
+            {
+              "type": "p",
+              "text": "Si te pones en contacto con nosotras por WhatsApp, ese servicio es prestado por WhatsApp Ireland Limited, que trata los datos conforme a su propia política de privacidad."
+            }
+          ]
+        },
+        {
+          "heading": "6. Transferencias internacionales",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Algunos de nuestros proveedores pueden tratar datos fuera del Espacio Económico Europeo, en particular en Estados Unidos. En esos casos la transferencia se ampara en una decisión de adecuación de la Comisión Europea, como el Marco de Privacidad de Datos UE-EE. UU. para empresas certificadas, o en las cláusulas contractuales tipo aprobadas por la Comisión. Puedes solicitarnos más información sobre estas garantías."
+            }
+          ]
+        },
+        {
+          "heading": "7. Cookies",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Esta web utiliza únicamente cookies técnicas, necesarias para su funcionamiento, que no requieren tu consentimiento. Encontrarás el detalle en nuestra [COOKIE_POLICY: Política de cookies]."
+            }
+          ]
+        },
+        {
+          "heading": "8. Tus derechos",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Puedes ejercer en cualquier momento tus derechos de acceso, rectificación, supresión, oposición, limitación del tratamiento y portabilidad, así como retirar el consentimiento que nos hayas dado, sin que ello afecte a la licitud del tratamiento anterior. No tomamos decisiones basadas únicamente en tratamientos automatizados."
+            },
+            {
+              "type": "p",
+              "text": "Para ejercerlos, escríbenos a [EMAIL] con el asunto «Protección de datos», indicando el derecho que quieres ejercer. Solo te pediremos acreditar tu identidad si tenemos dudas razonables sobre ella. Te responderemos en el plazo de un mes."
+            },
+            {
+              "type": "p",
+              "text": "Cuando la ley nos obligue a conservar ciertos datos, los mantendremos bloqueados, sin utilizarlos, hasta que termine ese plazo."
+            },
+            {
+              "type": "p",
+              "text": "Si consideras que no hemos tratado tus datos correctamente, puedes presentar una reclamación ante la Agencia Española de Protección de Datos (www.aepd.es)."
+            }
+          ]
+        },
+        {
+          "heading": "9. Seguridad",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Aplicamos medidas técnicas y organizativas adecuadas al riesgo para proteger tus datos frente a su pérdida, alteración o acceso no autorizado."
+            }
+          ]
+        },
+        {
+          "heading": "10. Exactitud de los datos",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Te agradecemos que nos comuniques cualquier cambio en tus datos para mantenerlos actualizados."
+            }
+          ]
+        },
+        {
+          "heading": "11. Enlaces a otros sitios",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Esta web puede contener enlaces a sitios de terceros. No somos responsables de sus políticas de privacidad, por lo que te recomendamos consultarlas."
+            }
+          ]
+        },
+        {
+          "heading": "12. Cambios en esta política",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Podemos actualizar esta política para adaptarla a cambios legales o en nuestros servicios. Te recomendamos revisarla periódicamente."
+            }
+          ]
+        }
+      ]
     },
     "cookies": {
       "title": "Política de Cookies",

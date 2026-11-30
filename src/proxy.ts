@@ -11,10 +11,28 @@ const intlMiddleware = createMiddleware(routing);
 // `config.matcher` below, so the CMS and forms stay reachable either way.
 const COMING_SOON = process.env.NEXT_PUBLIC_COMING_SOON === "true";
 
-// First path segment (after the optional locale) of the two routes that must
-// stay reachable while the gate is on: the holding page itself, and the login
-// page — gating the login would lock out the only way through the gate.
-const UNGATED = new Set(["acceso", "coming-soon"]);
+// First path segment (after the optional locale) of the routes that must stay
+// reachable while the gate is on: the holding page itself; the login page —
+// gating the login would lock out the only way through the gate; and the three
+// legal documents, which have to be readable by anyone who asks, hold or no
+// hold (the holding page's own contact links collect personal data, so the
+// privacy policy behind them cannot be a dead end).
+//
+// This is the right place for it rather than `config.matcher` below: the
+// matcher governs next-intl's locale routing too, so excluding these paths
+// there would also stop /privacy redirecting to /es/privacy. Matched after the
+// locale is stripped, so one entry covers both languages.
+//
+// They stay out of the search index while the hold is on — see legalMetadata()
+// in src/lib/page-metadata.ts, which is what applies `noindex` to them. Until
+// now that was free, because every route rendered the holding page.
+const UNGATED = new Set([
+  "acceso",
+  "coming-soon",
+  "legal",
+  "privacy",
+  "cookies",
+]);
 
 function segmentsAfterLocale(pathname: string): string[] {
   const segments = pathname.split("/").filter(Boolean);
