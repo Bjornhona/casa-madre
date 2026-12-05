@@ -6,18 +6,19 @@
 import { isEmpty } from "./content.ts";
 
 /**
- * The small marker vocabulary the privacy catalog carries, and how it resolves.
+ * The small marker vocabulary the legal catalogs carry, and how it resolves.
  *
- * The approved text lives in `context/content/privacy-policy-content.md` and is
- * copied into the catalogs *verbatim*, markers and all — `**bold**`,
- * `[PLACEHOLDER]`, `[COOKIE_POLICY: label]`. Keeping the markers rather than
- * pre-splitting the strings is deliberate: the catalog stays diffable against
- * the canonical file, so "reproduce the text exactly" is something a test can
- * check (see legal-text.test.ts) instead of something a reviewer has to
- * eyeball across 24 sections in two languages.
+ * The approved text lives in `context/content/privacy-policy-content.md` and
+ * `context/content/legal-notice-content.md`, and is copied into the catalogs
+ * *verbatim*, markers and all — `**bold**`, `[PLACEHOLDER]`,
+ * `[COOKIE_POLICY: label]`. Keeping the markers rather than pre-splitting the
+ * strings is deliberate: the catalog stays diffable against the canonical file,
+ * so "reproduce the text exactly" is something a test can check (see
+ * legal-text.test.ts) instead of something a reviewer has to eyeball across 22
+ * sections in two languages.
  *
- * This is not a markdown parser and must not grow into one. Three markers, no
- * nesting, no recursion.
+ * This is not a markdown parser and must not grow into one. Three marker
+ * shapes, no nesting, no recursion.
  */
 
 export type LegalRun =
@@ -28,8 +29,17 @@ export type LegalRun =
 /** Placeholder name → value, e.g. `{ EMAIL: "hola@…" }`. */
 export type LegalValues = Readonly<Record<string, string>>;
 
-// `**bold**` | `[COOKIE_POLICY: label]` | `[PLACEHOLDER]`
-const MARKER = /\*\*(.+?)\*\*|\[COOKIE_POLICY:\s*([^\]]+)\]|\[([A-Z_]+)\]/g;
+/**
+ * Link marker name → href, e.g. `{ COOKIE_POLICY: "/cookies" }`.
+ *
+ * The hrefs stay with the calling page rather than living here: they are routes,
+ * and next-intl's `<Link>` is what turns `/cookies` into `/es/cookies`. This
+ * module only decides which label gets wrapped in which one.
+ */
+export type LegalLinks = Readonly<Record<string, string>>;
+
+// `**bold**` | `[LINK_NAME: label]` | `[PLACEHOLDER]`
+const MARKER = /\*\*(.+?)\*\*|\[([A-Z_]+):\s*([^\]]+)\]|\[([A-Z_]+)\]/g;
 
 /**
  * Resolve one catalog string into renderable runs.
@@ -46,7 +56,7 @@ const MARKER = /\*\*(.+?)\*\*|\[COOKIE_POLICY:\s*([^\]]+)\]|\[([A-Z_]+)\]/g;
 export function resolveLegalText(
   source: string,
   values: LegalValues,
-  cookiePolicyHref: string,
+  links: LegalLinks,
 ): LegalRun[] | null {
   const runs: LegalRun[] = [];
   let cursor = 0;
@@ -66,12 +76,19 @@ export function resolveLegalText(
     pushText(source.slice(cursor, match.index));
     cursor = match.index + match[0].length;
 
-    const [, bold, cookieLabel, placeholder] = match;
+    const [, bold, linkName, linkLabel, placeholder] = match;
 
     if (bold !== undefined) {
       runs.push({ type: "bold", text: bold });
-    } else if (cookieLabel !== undefined) {
-      runs.push({ type: "link", text: cookieLabel, href: cookiePolicyHref });
+    } else if (linkName !== undefined && linkLabel !== undefined) {
+      // A link marker with no href is a missing wiring, not missing data: the
+      // label would render as plain text and the reader would never know the
+      // document was supposed to point them somewhere.
+      const href = links[linkName];
+      if (href === undefined) {
+        throw new Error(`Unknown legal link marker: [${linkName}: …]`);
+      }
+      runs.push({ type: "link", text: linkLabel, href });
     } else if (placeholder !== undefined) {
       if (!(placeholder in values)) {
         throw new Error(`Unknown legal placeholder: [${placeholder}]`);
@@ -94,9 +111,29 @@ export function resolveLegalText(
 export function resolveLegalLines(
   sources: readonly string[],
   values: LegalValues,
-  cookiePolicyHref: string,
+  links: LegalLinks,
 ): LegalRun[][] {
   return sources
-    .map((source) => resolveLegalText(source, values, cookiePolicyHref))
+    .map((source) => resolveLegalText(source, values, links))
     .filter((runs): runs is LegalRun[] => runs !== null);
+}
+
+/**
+ * The `[AICAT_LIST]` value: the agents' individual AICAT registrations, as one
+ * line.
+ *
+ * AICAT registration is personal, not company-level — there is no number for
+ * Casa Madre itself — so the legal notice has to name each holder beside her
+ * number. Agents without a number are left out rather than printed with a
+ * blank: the result is a disclosure, and a name next to nothing reads as a
+ * registration that does not exist. All of them missing gives "", which the
+ * resolver then uses to drop the whole line.
+ */
+export function formatAicatList(
+  agents: readonly { name?: string | null; aicat?: string | null }[],
+): string {
+  return agents
+    .filter((agent) => !isEmpty(agent.name) && !isEmpty(agent.aicat))
+    .map((agent) => `${agent.name} — nº ${agent.aicat}`)
+    .join(" · ");
 }

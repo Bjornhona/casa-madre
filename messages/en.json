@@ -625,19 +625,129 @@
       }
     },
     "aviso": {
-      "title": "Legal Notice",
-      "intro": "In compliance with Spanish Law 34/2002 on Information Society Services and Electronic Commerce (LSSI-CE), the following identifying details of the website owner are provided.",
-      "ownerTitle": "Website owner",
-      "objectTitle": "Purpose",
-      "objectBody": "This website provides information about Casa Madre's real estate and lifestyle services, and offers a means of contact for interested parties.",
-      "useTitle": "Terms of use",
-      "useBody": "Accessing and using this website confers the status of user and implies acceptance of these terms. Users agree to make appropriate use of the content and not to use it for unlawful activities.",
-      "ipTitle": "Intellectual and industrial property",
-      "ipBody": "All website content (texts, images, design, logos and code) belongs to Casa Madre or to third parties who have authorised its use, and is protected by intellectual and industrial property law. Reproduction without express authorisation is prohibited. Some photographs in the neighbourhoods section belong to third parties and are used under their respective licences; their authorship and licence terms are set out on the Image Credits page.",
-      "liabilityTitle": "Liability",
-      "liabilityBody": "Casa Madre is not liable for damages arising from improper use of the site or from information published by third parties. Property information is indicative and does not constitute a binding offer.",
-      "lawTitle": "Applicable law",
-      "lawBody": "These terms are governed by Spanish law. Any dispute shall be submitted to the courts and tribunals determined in accordance with the law."
+      "title": "Legal notice",
+      "lastUpdated": "December 2026",
+      "intro": "In accordance with Article 10 of Spanish Law 34/2002 of 11 July on Information Society Services and Electronic Commerce (LSSI), we provide the details of the owner of this website.",
+      "sections": [
+        {
+          "heading": "1. Website owner",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "[LEGAL_NAME], trading as Casa Madre."
+            },
+            {
+              "type": "ul",
+              "items": [
+                "Tax ID (NIF): [NIF]",
+                "Address: [ADDRESS]",
+                "Email: [EMAIL]",
+                "Telephone: [PHONE]",
+                "Website: [DOMAIN]",
+                "Estate agents registered in the Registre d'Agents Immobiliaris de Catalunya (AICAT): [AICAT_LIST]",
+                "Asociación Nacional de Profesionales Inmobiliarios, Financieros y Fiscales (ANPIFF): [ANPIFF]"
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "2. Purpose",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "This website provides information about Casa Madre's property and support services and makes it easy for anyone interested to get in touch. Access is free and requires no registration."
+            }
+          ]
+        },
+        {
+          "heading": "3. Terms of use",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "By using this website you accept this legal notice. You agree to use the site and its content lawfully, without harming the rights of others or the operation of the site, and to provide accurate information when you contact us."
+            }
+          ]
+        },
+        {
+          "heading": "4. Information about properties and services",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Property information (descriptions, surface areas, prices, images and features) is for guidance only, comes in part from third parties and may change without notice. It is not a binding offer and does not form part of any contract. Unless stated otherwise, prices do not include taxes, notary and land registry costs, or fees."
+            },
+            {
+              "type": "p",
+              "text": "The energy performance certificate for each property is available on request."
+            },
+            {
+              "type": "p",
+              "text": "Some services, such as legal, tax and financial advice, renovation, or concierge services, are provided by independent professionals in our network, who are responsible for their own work. Casa Madre coordinates these services."
+            }
+          ]
+        },
+        {
+          "heading": "5. Intellectual and industrial property",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "The content of this website (text, images, design, logos and code) belongs to Casa Madre or to third parties who have authorised its use, and is protected by intellectual and industrial property law. It may not be reproduced, distributed or made publicly available without express permission."
+            },
+            {
+              "type": "p",
+              "text": "Some photographs in the neighbourhoods section belong to third parties and are used under their licences, detailed on the [IMAGE_CREDITS: Image credits] page."
+            },
+            {
+              "type": "p",
+              "text": "Some ambient images on this site, which do not depict specific properties, were created or edited with artificial intelligence tools."
+            }
+          ]
+        },
+        {
+          "heading": "6. Liability",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Casa Madre is not liable for damage arising from misuse of this website, from interruptions or technical errors beyond its control, or for the content of third-party sites reached through links. Such links are provided for reference only."
+            }
+          ]
+        },
+        {
+          "heading": "7. Data protection and cookies",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "How we process your personal data is described in our [PRIVACY_POLICY: Privacy Policy]. Our use of cookies is described in our [COOKIE_POLICY: Cookie Policy]."
+            }
+          ]
+        },
+        {
+          "heading": "8. Complaints",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "You can send any complaint to [EMAIL]. Official complaint forms are available to consumers."
+            }
+          ]
+        },
+        {
+          "heading": "9. Applicable law and jurisdiction",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "This legal notice is governed by Spanish law. Any dispute will be heard by the courts that have jurisdiction under the law; if you are a consumer, by the courts of your place of residence."
+            }
+          ]
+        },
+        {
+          "heading": "10. Changes",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "We may update this legal notice to reflect changes in the law or in our services. The version in force is the one published on this website."
+            }
+          ]
+        }
+      ]
     },
     "privacidad": {
       "title": "Privacy Policy",

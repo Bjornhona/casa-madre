@@ -41,7 +41,7 @@ type CatalogPrivacy = {
 
 // Locale-agnostic: next-intl's <Link> adds the prefix, so this resolves to
 // /es/cookies or /en/cookies according to where the reader is.
-const COOKIE_POLICY_HREF = "/cookies";
+const LINKS = { COOKIE_POLICY: "/cookies" };
 
 export async function generateMetadata({
   params,
@@ -97,15 +97,11 @@ export default async function PrivacidadPage({
     blocks: section.blocks
       .map((block): LegalBlock | null => {
         if (block.type === "ul") {
-          const items = resolveLegalLines(
-            block.items,
-            values,
-            COOKIE_POLICY_HREF,
-          );
+          const items = resolveLegalLines(block.items, values, LINKS);
           // Every line dropped — drop the list rather than render an empty one.
           return items.length > 0 ? { type: "ul", items } : null;
         }
-        const runs = resolveLegalText(block.text, values, COOKIE_POLICY_HREF);
+        const runs = resolveLegalText(block.text, values, LINKS);
         return runs ? { type: "p", runs } : null;
       })
       .filter((block): block is LegalBlock => block !== null),

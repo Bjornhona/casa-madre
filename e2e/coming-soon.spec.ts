@@ -86,6 +86,30 @@ for (const locale of LOCALES) {
       }
     });
 
+    test("the legal notice renders its full draft text", async ({ page }) => {
+      const aviso = CATALOGS[locale].legal.aviso;
+      await page.goto(`/${locale}/legal`);
+
+      // All ten sections, in the catalog's order — which is the canonical
+      // document's order (asserted in src/lib/legal-text.test.ts).
+      const headings = await page
+        .getByRole("heading", { level: 2 })
+        .allTextContents();
+      expect(headings).toEqual(aviso.sections.map((s) => s.heading));
+
+      // The three documents it links to all resolve inside this locale.
+      for (const path of ["privacy", "cookies", "image-credits"]) {
+        await expect(
+          page.locator(`a[href="/${locale}/${path}"]`).first(),
+        ).toBeVisible();
+      }
+
+      // No placeholder or bold marker survives to the page: an unresolved
+      // `[NIF]` or `**` would be a visible hole in a legal disclosure.
+      const body = await page.locator("article").innerText();
+      expect(body).not.toMatch(/\[[A-Z_]+[:\]]|\*\*/);
+    });
+
     test("the privacy policy renders its full approved text", async ({
       page,
     }) => {

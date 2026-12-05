@@ -625,19 +625,129 @@
       }
     },
     "aviso": {
-      "title": "Aviso Legal",
-      "intro": "En cumplimiento de la Ley 34/2002, de Servicios de la Sociedad de la Información y de Comercio Electrónico (LSSI-CE), se facilitan los siguientes datos identificativos del titular de este sitio web.",
-      "ownerTitle": "Titular del sitio web",
-      "objectTitle": "Objeto",
-      "objectBody": "El presente sitio web tiene como finalidad ofrecer información sobre los servicios inmobiliarios y de estilo de vida de Casa Madre, así como facilitar el contacto con personas interesadas.",
-      "useTitle": "Condiciones de uso",
-      "useBody": "El acceso y uso de este sitio web atribuye la condición de usuario e implica la aceptación de las presentes condiciones. El usuario se compromete a hacer un uso adecuado de los contenidos y a no emplearlos para actividades ilícitas.",
-      "ipTitle": "Propiedad intelectual e industrial",
-      "ipBody": "Todos los contenidos del sitio web (textos, imágenes, diseño, logotipos y código) son titularidad de Casa Madre o de terceros que han autorizado su uso, y están protegidos por la normativa de propiedad intelectual e industrial. Queda prohibida su reproducción sin autorización expresa. Algunas fotografías de la sección de barrios pertenecen a terceros y se utilizan conforme a sus respectivas licencias; su autoría y licencia se detallan en la página de Créditos de imágenes.",
-      "liabilityTitle": "Responsabilidad",
-      "liabilityBody": "Casa Madre no se responsabiliza de los daños derivados del uso indebido del sitio ni de la información publicada por terceros. La información sobre propiedades es orientativa y no constituye oferta vinculante.",
-      "lawTitle": "Legislación aplicable",
-      "lawBody": "Las presentes condiciones se rigen por la legislación española. Para cualquier controversia, las partes se someten a los juzgados y tribunales que correspondan conforme a derecho."
+      "title": "Aviso legal",
+      "lastUpdated": "diciembre de 2026",
+      "intro": "En cumplimiento del artículo 10 de la Ley 34/2002, de 11 de julio, de servicios de la sociedad de la información y de comercio electrónico (LSSI), te informamos de los datos de la titular de este sitio web.",
+      "sections": [
+        {
+          "heading": "1. Titular del sitio web",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "[LEGAL_NAME], que opera con el nombre comercial Casa Madre."
+            },
+            {
+              "type": "ul",
+              "items": [
+                "NIF: [NIF]",
+                "Domicilio: [ADDRESS]",
+                "Correo electrónico: [EMAIL]",
+                "Teléfono: [PHONE]",
+                "Sitio web: [DOMAIN]",
+                "Agentes inmobiliarias inscritas en el Registre d'Agents Immobiliaris de Catalunya (AICAT): [AICAT_LIST]",
+                "Asociación Nacional de Profesionales Inmobiliarios, Financieros y Fiscales (ANPIFF): [ANPIFF]"
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "2. Objeto",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Este sitio web ofrece información sobre los servicios inmobiliarios y de acompañamiento de Casa Madre y facilita el contacto con quienes estén interesados en ellos. El acceso es gratuito y no requiere registro."
+            }
+          ]
+        },
+        {
+          "heading": "3. Condiciones de uso",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "El uso de este sitio web implica la aceptación de este aviso legal. Te comprometes a utilizar el sitio y sus contenidos de forma lícita, sin dañar los derechos de terceros ni el funcionamiento del sitio, y a facilitar datos veraces cuando te pongas en contacto con nosotras."
+            }
+          ]
+        },
+        {
+          "heading": "4. Información sobre propiedades y servicios",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "La información sobre propiedades (descripciones, superficies, precios, imágenes y características) es orientativa, procede en parte de terceros y puede variar sin previo aviso. No constituye una oferta vinculante ni forma parte de ningún contrato. Salvo indicación en contrario, los precios no incluyen impuestos, gastos notariales y registrales ni honorarios."
+            },
+            {
+              "type": "p",
+              "text": "El certificado de eficiencia energética de cada propiedad está a tu disposición si lo solicitas."
+            },
+            {
+              "type": "p",
+              "text": "Algunos servicios, como el asesoramiento jurídico, fiscal y financiero, las reformas o los servicios de concierge, los prestan profesionales independientes de nuestra red, que responden de su propia actividad. Casa Madre coordina estos servicios."
+            }
+          ]
+        },
+        {
+          "heading": "5. Propiedad intelectual e industrial",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Los contenidos de este sitio web (textos, imágenes, diseño, logotipos y código) pertenecen a Casa Madre o a terceros que han autorizado su uso, y están protegidos por la normativa de propiedad intelectual e industrial. Queda prohibida su reproducción, distribución o comunicación pública sin autorización expresa."
+            },
+            {
+              "type": "p",
+              "text": "Algunas fotografías de la sección de barrios pertenecen a terceros y se utilizan conforme a sus licencias, detalladas en la página de [IMAGE_CREDITS: Créditos de imágenes]."
+            },
+            {
+              "type": "p",
+              "text": "Algunas imágenes ambientales de este sitio, que no corresponden a propiedades concretas, han sido creadas o editadas con herramientas de inteligencia artificial."
+            }
+          ]
+        },
+        {
+          "heading": "6. Responsabilidad",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Casa Madre no se hace responsable de los daños que puedan derivarse del uso indebido de este sitio web, de interrupciones o errores técnicos ajenos a su control, ni de los contenidos de sitios de terceros a los que se pueda acceder mediante enlaces. Estos enlaces se ofrecen solo como referencia."
+            }
+          ]
+        },
+        {
+          "heading": "7. Protección de datos y cookies",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "El tratamiento de tus datos personales se describe en nuestra [PRIVACY_POLICY: Política de privacidad]. El uso de cookies se describe en nuestra [COOKIE_POLICY: Política de cookies]."
+            }
+          ]
+        },
+        {
+          "heading": "8. Quejas y reclamaciones",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Puedes dirigir cualquier queja o reclamación a [EMAIL]. Disponemos de hojas oficiales de queja, reclamación y denuncia a disposición de las personas consumidoras."
+            }
+          ]
+        },
+        {
+          "heading": "9. Legislación aplicable y jurisdicción",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Este aviso legal se rige por la legislación española. Para cualquier controversia, serán competentes los juzgados y tribunales que correspondan conforme a la ley; si tienes la condición de consumidor, los de tu domicilio."
+            }
+          ]
+        },
+        {
+          "heading": "10. Modificaciones",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Podemos actualizar este aviso legal para adaptarlo a cambios legales o en nuestros servicios. La versión vigente es la publicada en este sitio web."
+            }
+          ]
+        }
+      ]
     },
     "privacidad": {
       "title": "Política de privacidad",
