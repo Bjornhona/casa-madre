@@ -609,21 +609,6 @@
   "legal": {
     "lastUpdated": "Última actualización",
     "backHome": "Volver al inicio",
-    "fields": {
-      "legalName": "Razón social",
-      "taxId": "NIF/CIF",
-      "address": "Dirección",
-      "email": "Email",
-      "phone": "Teléfono",
-      "registry": "Datos registrales",
-      "domain": "Dominio",
-      "credentials": {
-        "title": "Datos identificativos",
-        "anpiff": "Inscrito en el Registro de Asociación Nacional de Profesionales Inmobiliarios, Financieros y Fiscales, núm. ANPIFF ",
-        "aicatLabel": "Registro AICAT",
-        "aicatIntro": "Agentes inmobiliarias inscritas en el Registre d'Agents Immobiliaris de Catalunya:"
-      }
-    },
     "aviso": {
       "title": "Aviso legal",
       "lastUpdated": "diciembre de 2026",

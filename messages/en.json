@@ -609,21 +609,6 @@
   "legal": {
     "lastUpdated": "Last updated",
     "backHome": "Back to home",
-    "fields": {
-      "legalName": "Legal name",
-      "taxId": "Tax ID (NIF/CIF)",
-      "address": "Address",
-      "email": "Email",
-      "phone": "Phone",
-      "registry": "Registry details",
-      "domain": "Domain",
-      "credentials": {
-        "title": "Identifying details",
-        "anpiff": "Registered in the Register of the National Association of Real Estate Professionals, Financial and Fiscal Professionals, number ANPIFF ",
-        "aicatLabel": "AICAT register",
-        "aicatIntro": "Estate agents registered in the Register of Real Estate Agents of Catalonia (AICAT):"
-      }
-    },
     "aviso": {
       "title": "Legal notice",
       "lastUpdated": "December 2026",

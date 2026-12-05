@@ -46,9 +46,6 @@ export const LEGAL_DATA = {
   // leading "+", and may be unset entirely.
   phone: formatAgentPhone(requireEnv(process.env.NEXT_PUBLIC_CLIENT_CONTACT_PHONE)),
 
-  // Mercantile registry data, if applicable — PENDIENTE (may not apply if autónoma)
-  registry: "",
-
   // Domain (no protocol)
   domain: "casamadreliving.com",
 
