@@ -609,6 +609,10 @@
   "legal": {
     "lastUpdated": "Last updated",
     "backHome": "Back to home",
+    "cookieDurations": {
+      "session": "session",
+      "days": "{days, plural, one {# day} other {# days}}"
+    },
     "aviso": {
       "title": "Legal notice",
       "lastUpdated": "December 2026",
@@ -933,15 +937,67 @@
       ]
     },
     "cookies": {
-      "title": "Cookie Policy",
-      "intro": "This website uses only technical and necessary cookies required for it to function correctly.",
-      "whatTitle": "What are cookies?",
-      "whatBody": "Cookies are small files stored on your device as you browse. They allow the site to work correctly and to remember certain preferences, such as language.",
-      "typesTitle": "Cookies we use",
-      "typesBody": "We currently use only technical and preference cookies necessary for the site to function (for example, remembering your language). We do not use analytics, advertising or third-party tracking cookies.",
-      "consentBody": "As only necessary technical cookies are used, no prior consent is required under current regulations. Should analytics or third-party cookies be added in future, your consent will be requested.",
-      "manageTitle": "Managing cookies",
-      "manageBody": "You can configure or delete cookies through your browser settings at any time."
+      "title": "Cookie policy",
+      "lastUpdated": "December 2026",
+      "intro": "At Casa Madre we use only the cookies this website needs to work. We do not use analytics, advertising or tracking cookies, our own or third-party.",
+      "sections": [
+        {
+          "heading": "1. What cookies are",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Cookies are small files a website stores on your device to remember information between visits, such as the language you have chosen."
+            }
+          ]
+        },
+        {
+          "heading": "2. Cookies we use",
+          "blocks": [
+            {
+              "type": "ul",
+              "items": [
+                "**[LOCALE_COOKIE]** (Casa Madre): remembers the language you choose when you change it in the menu. It is only stored if you change the language. Duration: [LOCALE_DURATION].",
+                "**[ACCESS_COOKIE]** (Casa Madre): lets authorised people view the website while it is being prepared. It is not set for visitors. Duration: [ACCESS_DURATION]."
+              ]
+            },
+            {
+              "type": "p",
+              "text": "People who edit the website's content also receive the session cookies needed to sign in to our content management system. These are not set for visitors."
+            }
+          ]
+        },
+        {
+          "heading": "3. Why we do not ask for your consent",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "These cookies are technical: they provide a service you have asked for, such as seeing the website in the language you chose. They are therefore exempt from the consent requirement in Article 22.2 of Spanish Law 34/2002 on Information Society Services (LSSI), and this website does not show a cookie banner."
+            },
+            {
+              "type": "p",
+              "text": "If we use other cookies in the future, such as analytics, we will update this policy and ask for your consent before setting them, making it as easy to refuse them as to accept them."
+            }
+          ]
+        },
+        {
+          "heading": "4. How to delete or block cookies",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "You can delete or block cookies at any time in your browser's privacy settings (Chrome, Safari, Firefox, Edge or another). If you block the language cookie, the website will be shown in its default language."
+            }
+          ]
+        },
+        {
+          "heading": "5. More information",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "How we process your personal data is described in our [PRIVACY_POLICY: Privacy Policy]."
+            }
+          ]
+        }
+      ]
     }
   }
 }

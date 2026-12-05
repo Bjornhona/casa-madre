@@ -140,9 +140,9 @@ export default async function LegalNoticePage({
         <LegalPage
           title={aviso.title}
           lastUpdatedLabel={t("lastUpdated")}
-          // The canonical file carries its own date, which is deliberately not
-          // LEGAL_DATA.lastUpdated: that one tracks /cookies and the ficha, and
-          // this document was revised on its own schedule.
+          // The canonical file carries its own date. Each legal document is
+          // reviewed on its own schedule, so all three now date themselves this
+          // way and LEGAL_DATA.lastUpdated has no consumer left.
           lastUpdated={aviso.lastUpdated}
           intro={aviso.intro}
           sections={sections}

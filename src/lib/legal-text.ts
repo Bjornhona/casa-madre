@@ -41,6 +41,35 @@ export type LegalLinks = Readonly<Record<string, string>>;
 // `**bold**` | `[LINK_NAME: label]` | `[PLACEHOLDER]`
 const MARKER = /\*\*(.+?)\*\*|\[([A-Z_]+):\s*([^\]]+)\]|\[([A-Z_]+)\]/g;
 
+/** A `[PLACEHOLDER]` sitting on its own, with no label after a colon. */
+const PLACEHOLDER = /\[([A-Z_]+)\]/g;
+
+/**
+ * Substitute the placeholders in a run of plain text.
+ *
+ * `null` means "one of them is empty, drop the line" — the same rule
+ * `resolveLegalText` applies at the top level, so a placeholder behaves
+ * identically whether or not it happens to sit inside `**bold**`. The cookie
+ * policy needs that: its cookie names are authored as `**[LOCALE_COOKIE]**`,
+ * and the gate-off build has no access cookie to name at all.
+ *
+ * This is the one concession to nesting, and it is deliberately not recursion:
+ * bold inside bold, or a link inside bold, still won't work and shouldn't.
+ */
+function substitute(text: string, values: LegalValues): string | null {
+  let empty = false;
+  PLACEHOLDER.lastIndex = 0;
+  const resolved = text.replace(PLACEHOLDER, (_, name: string) => {
+    if (!(name in values)) {
+      throw new Error(`Unknown legal placeholder: [${name}]`);
+    }
+    const value = values[name];
+    if (isEmpty(value)) empty = true;
+    return value;
+  });
+  return empty ? null : resolved;
+}
+
 /**
  * Resolve one catalog string into renderable runs.
  *
@@ -79,7 +108,9 @@ export function resolveLegalText(
     const [, bold, linkName, linkLabel, placeholder] = match;
 
     if (bold !== undefined) {
-      runs.push({ type: "bold", text: bold });
+      const text = substitute(bold, values);
+      if (text === null) return null;
+      runs.push({ type: "bold", text });
     } else if (linkName !== undefined && linkLabel !== undefined) {
       // A link marker with no href is a missing wiring, not missing data: the
       // label would render as plain text and the reader would never know the

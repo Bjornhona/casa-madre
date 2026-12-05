@@ -1,9 +1,60 @@
 import createMiddleware from "next-intl/middleware";
 import { NextResponse, type NextRequest } from "next/server";
 import { routing } from "./i18n/routing";
+import { LOCALE_COOKIE } from "./i18n/locale-cookie";
 import { ACCESS_COOKIE, verifyAccessToken } from "./lib/preview-auth";
 
 const intlMiddleware = createMiddleware(routing);
+
+/**
+ * Drop next-intl's *automatic* write of the language cookie, keeping everything
+ * else the middleware set.
+ *
+ * next-intl's `syncCookie` writes NEXT_LOCALE whenever the locale it is about
+ * to serve differs from the one `Accept-Language` would have negotiated. No
+ * choice by the visitor is involved: opening a shared /en link in a Spanish
+ * browser was enough to get the cookie set server-side on the first request.
+ *
+ * Under the AEPD cookie guide the language cookie is exempt from consent only
+ * because the visitor *chooses* the language, so that write cannot stay — it is
+ * also what /cookies now tells readers ("solo se guarda si cambias de idioma").
+ * Reading the cookie is untouched, so locale detection and the redirects off
+ * unprefixed paths still work; and the ES/EN switch still sets it, client-side,
+ * through next-intl's own `syncLocaleCookie` (BaseLink), which fires only when
+ * the locale actually changes.
+ *
+ * Rebuilt rather than patched in place. `response.cookies.delete()` is not it:
+ * that emits a Max-Age=0 Set-Cookie, actively clearing a choice the visitor had
+ * already made. And clearing the `set-cookie` header alone is not enough —
+ * NextResponse proxies `cookies.set` and mirrors every cookie into
+ * `x-middleware-set-cookie`, which the adapter replays onto the real response,
+ * so the cookie came back. Both headers have to go; any *other* cookie the
+ * middleware set is then re-applied through the normal API, which keeps the two
+ * headers in step.
+ */
+function dropAutomaticLocaleCookie(response: NextResponse): NextResponse {
+  const cookies = response.cookies.getAll();
+  if (!cookies.some((cookie) => cookie.name === LOCALE_COOKIE.name)) {
+    return response;
+  }
+
+  const headers = new Headers(response.headers);
+  headers.delete("set-cookie");
+  headers.delete("x-middleware-set-cookie");
+
+  // No `request` in the init, so NextResponse leaves the x-middleware-* headers
+  // copied above untouched — the rewrite target, the overridden request headers
+  // and `x-next-intl-locale` all survive, and so does a redirect's status.
+  const clean = new NextResponse(response.body, {
+    status: response.status,
+    statusText: response.statusText,
+    headers,
+  });
+  for (const cookie of cookies) {
+    if (cookie.name !== LOCALE_COOKIE.name) clean.cookies.set(cookie);
+  }
+  return clean;
+}
 
 // Holding-page toggle. When "true", every public route is rewritten to the
 // on-brand coming-soon page unless the visitor carries a valid team-access
@@ -69,7 +120,7 @@ export default async function proxy(request: NextRequest) {
   }
 
   // Valid cookie, ungated route, or gate off: normal locale routing.
-  return intlMiddleware(request);
+  return dropAutomaticLocaleCookie(intlMiddleware(request));
 }
 
 // Exclude API, Next internals, root metadata routes (apple-icon, icon,

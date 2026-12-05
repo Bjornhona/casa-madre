@@ -7,6 +7,8 @@ import {
   resolveLegalLines,
   resolveLegalText,
 } from "./legal-text.ts";
+import { LOCALE_COOKIE } from "../i18n/locale-cookie.ts";
+import { ACCESS_COOKIE, ACCESS_TTL_SECONDS } from "./preview-auth.ts";
 import esMessages from "../../messages/es.json" with { type: "json" };
 import enMessages from "../../messages/en.json" with { type: "json" };
 
@@ -77,6 +79,31 @@ describe("resolveLegalText", () => {
         { type: "text", text: "." },
       ],
     );
+  });
+
+  test("resolves a placeholder that sits inside a bold run", () => {
+    // How the cookie policy names a cookie: `**[LOCALE_COOKIE]**`. Resolving
+    // only the top level would print the marker to the reader verbatim.
+    assert.deepEqual(
+      resolve("**[NIF]** (Casa Madre): el identificador.", VALUES),
+      [
+        { type: "bold", text: "B12345678" },
+        { type: "text", text: " (Casa Madre): el identificador." },
+      ],
+    );
+  });
+
+  test("drops the whole line when a placeholder inside bold is empty", () => {
+    // The gate-off cookie policy relies on exactly this: no access cookie to
+    // name, so the bullet goes rather than rendering "**** (Casa Madre): …".
+    assert.equal(resolve("**[NIF]** (Casa Madre): el identificador.", {
+      ...VALUES,
+      NIF: "",
+    }), null);
+  });
+
+  test("an unknown placeholder inside bold throws too", () => {
+    assert.throws(() => resolve("**[NOPE]** algo"), /Unknown legal placeholder/);
   });
 
   test("a link marker with no href is a bug, not missing data", () => {
@@ -186,7 +213,7 @@ type Document = {
 
 const STAMP = { es: "Última actualización:", en: "Last updated:" };
 
-/** The two structured legal documents, and what each one is allowed to say. */
+/** The three structured legal documents, and what each one is allowed to say. */
 const DOCUMENTS = [
   {
     name: "privacy",
@@ -210,6 +237,19 @@ const DOCUMENTS = [
       "PRIVACY_POLICY",
       "COOKIE_POLICY",
       "IMAGE_CREDITS",
+    ],
+  },
+  {
+    name: "cookie policy",
+    key: "cookies",
+    file: "cookie-policy-content.md",
+    heads: { es: "## ES — Política de cookies", en: "## EN — Cookie policy" },
+    markers: [
+      "LOCALE_COOKIE",
+      "LOCALE_DURATION",
+      "ACCESS_COOKIE",
+      "ACCESS_DURATION",
+      "PRIVACY_POLICY",
     ],
   },
 ] as const;
@@ -265,6 +305,35 @@ function parseCanonical(
 
   return { title: head.split("— ")[1], lastUpdated, intro, sections };
 }
+
+/**
+ * The cookie policy states two names and two lifetimes as fact. They were read
+ * out of a real browser once; these assertions are what stop the code drifting
+ * away from the published text afterwards, since nothing else would notice.
+ */
+describe("the cookie policy's factual claims still hold", () => {
+  test("the language cookie is named NEXT_LOCALE", () => {
+    assert.equal(LOCALE_COOKIE.name, "NEXT_LOCALE");
+  });
+
+  test("the language cookie has no maxAge, so 'sesión' / 'session' is true", () => {
+    // Give it a maxAge and the browser keeps it across restarts — at which
+    // point section 2 of the policy is simply wrong.
+    assert.ok(
+      !("maxAge" in LOCALE_COOKIE) && !("expires" in LOCALE_COOKIE),
+      "LOCALE_COOKIE gained a lifetime: /cookies still says it is a session cookie",
+    );
+  });
+
+  test("the access cookie is named cm_access and lasts a whole number of days", () => {
+    assert.equal(ACCESS_COOKIE, "cm_access");
+    const days = ACCESS_TTL_SECONDS / 86_400;
+    assert.equal(days, 30);
+    // The policy renders "{days, plural, …}", so a fractional TTL would print
+    // something like "30.5 days".
+    assert.equal(days, Math.trunc(days));
+  });
+});
 
 /** The catalog entry a document renders from, in either locale. */
 const catalogOf = (doc: (typeof DOCUMENTS)[number], locale: "es" | "en") =>

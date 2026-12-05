@@ -110,6 +110,35 @@ for (const locale of LOCALES) {
       expect(body).not.toMatch(/\[[A-Z_]+[:\]]|\*\*/);
     });
 
+    /**
+     * The access cookie exists only while the gate is on, so this is the only
+     * project that can see it disclosed. The mirror image — absent once the
+     * gate is off — is in cookies.spec.ts.
+     */
+    test("the cookie policy discloses the access cookie while gated", async ({
+      page,
+    }) => {
+      const cookies = CATALOGS[locale].legal.cookies;
+      await page.goto(`/${locale}/cookies`);
+
+      const headings = await page
+        .getByRole("heading", { level: 2 })
+        .allTextContents();
+      expect(headings).toEqual(cookies.sections.map((s) => s.heading));
+
+      const bullets = await page.locator("article ul li").allTextContents();
+      expect(bullets).toHaveLength(2);
+      expect(bullets[0]).toContain("NEXT_LOCALE");
+      expect(bullets[1]).toContain("cm_access");
+      expect(bullets[1]).toContain(locale === "es" ? "30 días" : "30 days");
+
+      await expect(
+        page.locator(`a[href="/${locale}/privacy"]`).first(),
+      ).toBeVisible();
+      const body = await page.locator("article").innerText();
+      expect(body).not.toMatch(/\[[A-Z_]+[:\]]|\*\*/);
+    });
+
     test("the privacy policy renders its full approved text", async ({
       page,
     }) => {

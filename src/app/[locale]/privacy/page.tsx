@@ -114,9 +114,9 @@ export default async function PrivacidadPage({
         <LegalPage
           title={privacy.title}
           lastUpdatedLabel={t("lastUpdated")}
-          // The canonical file carries its own date, which is deliberately not
-          // LEGAL_DATA.lastUpdated: that one tracks /legal and /cookies, and
-          // this document was revised on its own schedule.
+          // The canonical file carries its own date. Each legal document is
+          // reviewed on its own schedule, so all three now date themselves this
+          // way and LEGAL_DATA.lastUpdated has no consumer left.
           lastUpdated={privacy.lastUpdated}
           intro={privacy.intro}
           sections={sections}

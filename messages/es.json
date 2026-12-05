@@ -609,6 +609,10 @@
   "legal": {
     "lastUpdated": "Última actualización",
     "backHome": "Volver al inicio",
+    "cookieDurations": {
+      "session": "sesión",
+      "days": "{days, plural, one {# día} other {# días}}"
+    },
     "aviso": {
       "title": "Aviso legal",
       "lastUpdated": "diciembre de 2026",
@@ -933,15 +937,67 @@
       ]
     },
     "cookies": {
-      "title": "Política de Cookies",
-      "intro": "Este sitio web utiliza únicamente cookies técnicas y necesarias para su correcto funcionamiento.",
-      "whatTitle": "¿Qué son las cookies?",
-      "whatBody": "Las cookies son pequeños archivos que se almacenan en tu dispositivo al navegar. Permiten que el sitio funcione correctamente y recuerde ciertas preferencias, como el idioma.",
-      "typesTitle": "Cookies que utilizamos",
-      "typesBody": "Actualmente solo utilizamos cookies técnicas y de preferencias necesarias para el funcionamiento del sitio (por ejemplo, recordar tu idioma). No utilizamos cookies de análisis, publicidad ni seguimiento de terceros.",
-      "consentBody": "Al tratarse exclusivamente de cookies técnicas necesarias, no se requiere consentimiento previo conforme a la normativa vigente. Si en el futuro se incorporan cookies de análisis o terceros, se solicitará tu consentimiento.",
-      "manageTitle": "Gestión de cookies",
-      "manageBody": "Puedes configurar o eliminar las cookies desde los ajustes de tu navegador en cualquier momento."
+      "title": "Política de cookies",
+      "lastUpdated": "diciembre de 2026",
+      "intro": "En Casa Madre utilizamos solo las cookies imprescindibles para que esta web funcione. No utilizamos cookies de análisis, de publicidad ni de seguimiento, propias ni de terceros.",
+      "sections": [
+        {
+          "heading": "1. Qué son las cookies",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Las cookies son pequeños archivos que una web guarda en tu dispositivo para recordar información entre una visita y otra, por ejemplo el idioma que has elegido."
+            }
+          ]
+        },
+        {
+          "heading": "2. Cookies que utilizamos",
+          "blocks": [
+            {
+              "type": "ul",
+              "items": [
+                "**[LOCALE_COOKIE]** (Casa Madre): recuerda el idioma que eliges al cambiarlo en el menú. Solo se guarda si cambias de idioma. Duración: [LOCALE_DURATION].",
+                "**[ACCESS_COOKIE]** (Casa Madre): permite a las personas autorizadas ver la web mientras está en preparación. No se instala a los visitantes. Duración: [ACCESS_DURATION]."
+              ]
+            },
+            {
+              "type": "p",
+              "text": "Las personas que editan los contenidos de la web reciben además las cookies de sesión necesarias para identificarse en nuestro gestor de contenidos. No se instalan a los visitantes."
+            }
+          ]
+        },
+        {
+          "heading": "3. Por qué no te pedimos consentimiento",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Estas cookies son técnicas: sirven para prestarte un servicio que tú has pedido, como ver la web en el idioma que has elegido. Por eso están exentas del deber de consentimiento previsto en el artículo 22.2 de la Ley 34/2002 de servicios de la sociedad de la información (LSSI), y esta web no muestra un aviso de cookies."
+            },
+            {
+              "type": "p",
+              "text": "Si en el futuro utilizamos otras cookies, por ejemplo de análisis, actualizaremos esta política y te pediremos tu consentimiento antes de instalarlas, con la misma facilidad para aceptarlas que para rechazarlas."
+            }
+          ]
+        },
+        {
+          "heading": "4. Cómo eliminar o bloquear las cookies",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Puedes eliminar o bloquear las cookies en cualquier momento desde la configuración de privacidad de tu navegador (Chrome, Safari, Firefox, Edge u otro). Si bloqueas la cookie de idioma, la web se mostrará en el idioma predeterminado."
+            }
+          ]
+        },
+        {
+          "heading": "5. Más información",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "El tratamiento de tus datos personales se describe en nuestra [PRIVACY_POLICY: Política de privacidad]."
+            }
+          ]
+        }
+      ]
     }
   }
 }
