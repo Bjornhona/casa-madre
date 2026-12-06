@@ -63,6 +63,14 @@ export function Barrios({
         className="mt-14 grid grid-cols-1 sm:grid-cols-2 gap-5 lg:grid-cols-4"
       >
         {neighbourhoods.map((barrio) => {
+          // Width AND height on purpose, unlike the hero and the gallery: this
+          // card is 4:3 at every breakpoint, so asking the CDN for 4:3 lets
+          // @sanity/image-url apply the hotspot and crop itself (it emits the
+          // `rect`) and leaves `object-cover` nothing to trim. No
+          // `object-position` belongs here: that rect has already framed the
+          // focal point, so panning on top of it would move the image off it.
+          // If this card ever stops being 4:3, drop the height and add
+          // focalObjectPosition(), the way NeighbourhoodView does.
           const src = barrio.image?.asset
             ? urlFor(barrio.image).width(900).height(675).fit("crop").url()
             : (FALLBACK_IMAGES[barrio.slug] ?? GENERIC_FALLBACK);

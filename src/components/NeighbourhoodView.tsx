@@ -19,12 +19,19 @@ import { paragraphs } from "@/lib/first-paragraph";
 import { filled } from "@/lib/content";
 import { cn } from "@/lib/cn";
 import { creditAnchor } from "@/lib/image-credits";
+import { focalObjectPosition } from "@/lib/image-focus";
 import { urlFor } from "@/sanity/lib/image";
 import type { NEIGHBOURHOOD_BY_SLUG_QUERY_RESULT } from "@/sanity/types.gen";
 import { PageHero } from "./ui/PageHero";
 
 type Neighbourhood = NonNullable<NEIGHBOURHOOD_BY_SLUG_QUERY_RESULT>;
-export type HeroImage = { heroSrc: string; heroAlt: string; heroName: string; heroTagline?: string[] };
+export type HeroImage = {
+  heroSrc: string;
+  heroAlt: string;
+  heroName: string;
+  heroTagline?: string[];
+  heroPosition?: string;
+};
 
 // Public env — safe in the client bundle. Stripped to digits for the wa.me link.
 const WHATSAPP = (process.env.NEXT_PUBLIC_WHATSAPP ?? "").replace(/\D/g, "");
@@ -37,17 +44,38 @@ const WHATSAPP = (process.env.NEXT_PUBLIC_WHATSAPP ?? "").replace(/\D/g, "");
  */
 const MAP_WIDTH = 1000;
 
+/**
+ * Widths requested from the Sanity CDN for the two cropped-by-CSS surfaces.
+ *
+ * Deliberately a width with NO height. Asking for both would make
+ * @sanity/image-url bake one aspect ratio into the file — and since both
+ * containers below change ratio with the viewport, `object-cover` would then
+ * re-crop that file from the centre and throw the editor's hotspot away. With
+ * width alone the builder still applies the editor's *crop* (it emits the
+ * `rect`), the delivered image keeps that crop's own ratio, and
+ * `focalObjectPosition` does the final framing in CSS, correctly at every
+ * width. See src/lib/image-focus.ts.
+ */
+const HERO_WIDTH = 2000;
+const GALLERY_WIDTH = 1400;
+
 export function NeighbourhoodView({ barrio }: { barrio: Neighbourhood }) {
   const t = useTranslations("barrios.detail");
   const locale = useLocale();
   const reduce = useReducedMotion();
 
-  const heroSrc = barrio.heroImage?.asset
-    ? urlFor(barrio.heroImage).width(2000).height(1100).fit("crop").url()
+  // Hero falls back to the card image, so the focal point has to follow
+  // whichever one is actually being shown.
+  const heroImageSource = barrio.heroImage?.asset
+    ? barrio.heroImage
     : barrio.image?.asset
-      ? urlFor(barrio.image).width(2000).height(1100).fit("crop").url()
+      ? barrio.image
       : null;
-  const heroAlt = barrio.heroImage?.alt ?? barrio.image?.alt ?? "";
+  const heroSrc = heroImageSource
+    ? urlFor(heroImageSource).width(HERO_WIDTH).url()
+    : null;
+  const heroAlt = heroImageSource?.alt ?? "";
+  const heroPosition = focalObjectPosition(heroImageSource);
 
   const gallery = (barrio.gallery ?? []).filter((g) => g?.asset);
   const highlights = (barrio.highlights ?? []).filter((h) => h?.label || h?.value);
@@ -77,7 +105,9 @@ export function NeighbourhoodView({ barrio }: { barrio: Neighbourhood }) {
   // Left undefined when absent so the hero falls back to the catalog intro.
   const tagline = barrio.blurb ? [barrio.blurb] : undefined;
 
-  const heroImage: HeroImage | undefined = heroSrc ? { heroSrc, heroAlt, heroName: barrio.name, heroTagline: tagline } : undefined;
+  const heroImage: HeroImage | undefined = heroSrc
+    ? { heroSrc, heroAlt, heroName: barrio.name, heroTagline: tagline, heroPosition }
+    : undefined;
 
   return (
     <article>
@@ -219,12 +249,16 @@ export function NeighbourhoodView({ barrio }: { barrio: Neighbourhood }) {
                   }`}
                 >
                   <Image
-                    src={urlFor(img).width(1400).height(1050).fit("crop").url()}
+                    src={urlFor(img).width(GALLERY_WIDTH).url()}
                     alt={img.alt ?? ""}
                     fill
                     loading="lazy"
                     sizes="(min-width: 640px) 50vw, 100vw"
                     className="object-cover"
+                    // The feature tile is 4:3 on a phone and 16:7 from sm up,
+                    // so this container's ratio changes under the same image —
+                    // the hotspot has to be applied in CSS, like the hero's.
+                    style={{ objectPosition: focalObjectPosition(img) }}
                   />
                 </motion.div>
               ))}

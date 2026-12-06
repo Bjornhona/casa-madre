@@ -14,6 +14,18 @@ interface PageHeroItem {
     heroName?: string;
     /** One entry per paragraph. Always an array — callers normalise. */
     heroTagline?: string[];
+    /**
+     * CSS `object-position` for the image's focal point, from
+     * `focalObjectPosition()`.
+     *
+     * This band is why that helper exists: it is `54vh` tall and viewport-wide,
+     * so its aspect ratio runs from portrait on a phone to nearly 3:1 on a
+     * desktop. `object-cover` crops a different axis at every width, and left
+     * to itself it crops from the centre — discarding whatever focal point the
+     * editor chose. Undefined keeps that centred default, which is the right
+     * answer for an image with no hotspot.
+     */
+    heroPosition?: string;
   };
   kicker?: string;
   title?: string;
@@ -83,6 +95,7 @@ export function PageHero({
           priority
           sizes="100vw"
           className="object-cover"
+          style={{ objectPosition: item.image.heroPosition }}
         />
       </motion.div>
       <div
