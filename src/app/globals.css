@@ -89,17 +89,13 @@ html {
   }
 }
 
-/* Home services marquee — slow, seamless right-to-left drift via a single
-   transform animation (the track holds two copies; -50% loops gaplessly).
-   Pauses on hover/focus; collapses to a static row under reduced motion. */
-@keyframes services-marquee {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
-}
+/* Home services marquee — the edge fade, and only that.
+   The drift itself is no longer CSS. A keyframe animation can be paused but
+   not steered, and it only loops in the direction it was authored in, so it
+   could not survive being dragged; it now lives in a motion value driven by
+   one requestAnimationFrame loop in ServiciosMarquee.tsx, which also owns the
+   hover/focus pausing and the reduced-motion branch. This mask stays: it is
+   what makes cards arrive and leave rather than pop in at the edges. */
 .services-marquee {
   -webkit-mask-image: linear-gradient(
     to right,
@@ -116,18 +112,13 @@ html {
     transparent
   );
 }
-.services-marquee-track {
-  animation: services-marquee 55s linear infinite;
-  will-change: transform;
+/* Reduced motion turns the viewport into a real scroll container; keep its
+   scrollbar out of the way so the strip still reads as an editorial row. */
+.services-marquee {
+  scrollbar-width: none;
 }
-.services-marquee:hover .services-marquee-track,
-.services-marquee:focus-within .services-marquee-track {
-  animation-play-state: paused;
-}
-@media (prefers-reduced-motion: reduce) {
-  .services-marquee-track {
-    animation: none;
-  }
+.services-marquee::-webkit-scrollbar {
+  display: none;
 }
 
 body {

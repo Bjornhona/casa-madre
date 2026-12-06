@@ -110,6 +110,10 @@
   "servicios": {
     "kicker": "Servicios",
     "viewAll": "Ver todos los servicios",
+    "marquee": {
+      "pause": "Pausar el desplazamiento de servicios",
+      "play": "Reanudar el desplazamiento de servicios"
+    },
     "detail": {
       "backLink": "Servicios",
       "forWhoLabel": "Para quién es",

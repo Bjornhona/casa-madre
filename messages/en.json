@@ -110,6 +110,10 @@
   "servicios": {
     "kicker": "Services",
     "viewAll": "View all services",
+    "marquee": {
+      "pause": "Pause the services scroll",
+      "play": "Resume the services scroll"
+    },
     "detail": {
       "backLink": "Services",
       "forWhoLabel": "Who it's for",
